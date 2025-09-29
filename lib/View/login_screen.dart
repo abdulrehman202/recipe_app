@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
 
@@ -127,7 +128,9 @@ class LoginScreen extends StatelessWidget {
                   ),
                   Card(
                       child: IconButton(
-                          onPressed: () {},
+                          onPressed: () async {
+                            await provider.signInWithGoogle();
+                          },
                           icon: Image.asset( BASE_IMG_PATH +
                                GOOGLE_ICON)))
                 ],
