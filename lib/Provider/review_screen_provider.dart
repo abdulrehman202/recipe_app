@@ -45,21 +45,21 @@ class ReviewProvider extends ChangeNotifier {
         });
   }
 
-  Future<String> getMyName() async {
+  Future<List<String>> getMyNameAndImg() async {
     try {
       String uid = await getUserId();
-      String name = '';
+      List<String> l=[];
       Either<String, User> res = await userProfile.fetchUser(uid);
 
       res.fold(
           ifLeft: (ifLeft) {
-            name = 'Unknown';
+            ['',''];
           },
-          ifRight: (u) => name = u.name);
+          ifRight: (u) => l = [u.name, u.profilePicURL]);
 
-      return name;
+      return l;
     } catch (e) {
-      return 'Unknown';
+      return [];
     }
   }
   

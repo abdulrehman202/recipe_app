@@ -9,8 +9,10 @@ class UserAuth {
       UserCredential res = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(email: email, password: password);
       try {
+        // await Supabase.instance.client.auth
+        //     .signUp(email: email, password: password);
         await Supabase.instance.client.auth
-            .signUp(email: email, password: password);
+            .signInWithPassword(email: email, password: password);
       } catch (e) {}
       return Right(res.user!.uid);
     } on FirebaseAuthException catch (e) {

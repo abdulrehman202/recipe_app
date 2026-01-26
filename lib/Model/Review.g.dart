@@ -15,6 +15,7 @@ Review _$ReviewFromJson(Map<String, dynamic> json) => Review(
       (json['likes'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
       (json['dislikes'] as List<dynamic>?)?.map((e) => e as String).toList() ??
           [],
+      json['imgUrl'] as String? ?? '',
     );
 
 Map<String, dynamic> _$ReviewToJson(Review instance) => <String, dynamic>{
@@ -25,4 +26,5 @@ Map<String, dynamic> _$ReviewToJson(Review instance) => <String, dynamic>{
       'comment': instance.comment,
       'likes': instance.likes,
       'dislikes': instance.dislikes,
+      'imgUrl': instance.imgUrl,
     };

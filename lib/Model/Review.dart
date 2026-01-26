@@ -14,6 +14,8 @@ class Review{
   List<String> likes;
   @JsonKey(defaultValue: [])
   List<String> dislikes;
+  @JsonKey(defaultValue: '')
+  String imgUrl;
 
   Review(
   this.id, 
@@ -23,6 +25,7 @@ class Review{
   this.comment,
   this.likes,
   this.dislikes,
+  this.imgUrl,
   );
   
   factory Review.fromJson(Map<String, dynamic> json) => _$ReviewFromJson(json);

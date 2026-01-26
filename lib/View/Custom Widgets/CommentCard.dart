@@ -21,10 +21,7 @@ class CommentCard extends StatelessWidget {
                   margin: const EdgeInsets.only(right: 10.0),
                   width: 50,
                   height: 50,
-                  child: Image.asset(
-                    BASE_IMG_PATH + DP_IMAGE,
-                    fit: BoxFit.fill,
-                  ),
+                  child: CustomImageWidget(imgUrl: comment.imgUrl, cBoxFit: BoxFit.fill,)
                 ),
               ),
               Expanded(

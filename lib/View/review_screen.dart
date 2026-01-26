@@ -150,8 +150,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
                     mySnackBar(context, EMPTY_COMMENT);
                   }
                   else{
-                    String myName = await provider.getMyName();
-                    Review review = Review('0', widget.recipeId, myName, DateTime.now(), _commentController.text , [], []);
+                    List<String> myName = await provider.getMyNameAndImg();
+                    Review review = Review('0', widget.recipeId, myName[0], DateTime.now(), _commentController.text , [], [],myName[1]);
                     await provider.addReview(review);
                     if(provider.success)
                     {
