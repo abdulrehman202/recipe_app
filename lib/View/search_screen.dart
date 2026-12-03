@@ -1,4 +1,5 @@
 
+import 'package:recipe_app/View/Custom%20Widgets/FilterButton.dart';
 import 'package:recipe_app/View/all_libs.dart';
 class FilterParams {
   int? selectedRating;
@@ -69,13 +70,8 @@ class _SearchScreenState extends State<SearchScreen> {
               });
             },
           )),
-          Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                  color:  BUTTON_COLOR,
-                  borderRadius: BorderRadius.circular(10)),
-              child: GestureDetector(
+          FilterButton(
+              descendants: GestureDetector(
                 onTap: () async {
                   var result = await showModalBottomSheet(
                       context: _scaffoldKey.currentState!.context,

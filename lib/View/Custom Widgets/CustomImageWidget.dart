@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
 class CustomImageWidget extends StatelessWidget {
@@ -7,20 +8,17 @@ class CustomImageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return imgUrl == ''? errorImage(): Image.network(
-                imgUrl,
-                loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress == null) return child;
-                  return Center(
+    return CachedNetworkImage(
+                 imageUrl: imgUrl,
+                progressIndicatorBuilder: (context, child, loadingProgress) {
+                  return const Center(
                     child: CircularProgressIndicator(
-                      value: loadingProgress.expectedTotalBytes != null
-                          ? loadingProgress.cumulativeBytesLoaded /
-                              loadingProgress.expectedTotalBytes!
-                          : null,
-                    ),
+                      // value: loadingProgress.downloaded /
+                      //         loadingProgress.totalSize!,
+                      ),
                   );
                 },
-                errorBuilder: (context, error, stackTrace)=> errorImage(),
+                errorWidget: (context, error, stackTrace)=> errorImage(),
                 fit: cBoxFit,
               );
   }
