@@ -56,6 +56,14 @@ class AddRecipeProvider extends ChangeNotifier
     return  res;
   } 
 
+  Future<bool> updateRecipe(Recipe recipe) async
+  {
+    toggleLoader();
+    Either<String, bool> res = await recipeRepository.updateRecipe(recipe);
+    toggleLoader();
+    return await res.fold(ifLeft: (value)=>false,ifRight: (ok)=>true);
+  } 
+
   uploadRecipePic(Recipe recipe, File file)async
   {
     FileService fileService = FileService(RECIPE_IMAGE_DIR, recipe.id); 

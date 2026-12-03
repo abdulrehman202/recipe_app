@@ -108,8 +108,8 @@ class RecipeViewScreen extends StatelessWidget {
               PopupMenuItem<String>(
                   value: SHARE, child: _popUpMenuTile(SHARE, Icons.share)),
               PopupMenuItem<String>(
-                  value: RATE,
-                  child: _popUpMenuTile(RATE, Icons.star)),
+                  value: provider.chef!.id == provider.myId ? EDIT : RATE,
+                  child: _popUpMenuTile(provider.chef!.id == provider.myId ? EDIT : RATE, provider.chef!.id == provider.myId ? Icons.edit : Icons.star)),
               PopupMenuItem<String>(
                   value: REVIEW,
                   child: _popUpMenuTile(REVIEW, Icons.rate_review)),
@@ -157,6 +157,10 @@ class RecipeViewScreen extends StatelessWidget {
       case SAVE:
         _save(provider);
         break;
+
+      case EDIT:
+        _edit(recipe);
+        break;
     }
   }
 
@@ -196,7 +200,7 @@ class RecipeViewScreen extends StatelessWidget {
                   ? Container()
                   : 
                   Text(
-                      'Rate this Recipe',
+                     'Rate this Recipe',
                       style: Theme.of(_scaffoldKey.currentState!.context)
                           .textTheme
                           .displaySmall!
@@ -462,5 +466,18 @@ class RecipeViewScreen extends StatelessWidget {
         itemCount: provider.selectedPage == 0
             ? recipe.ingredients.length
             : recipe.procedure.length);
+  }
+
+  void _edit(Recipe xrecipe)async
+  
+  {
+    Recipe changedRecipe = await Navigator.push(
+        _scaffoldKey.currentState!.context,
+        MaterialPageRoute(
+            builder: (ctx) => AddRecipeScreen(
+                  existingRecipe: xrecipe,
+                )));
+    recipe = changedRecipe;
+                
   }
 }

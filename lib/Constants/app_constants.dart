@@ -36,6 +36,7 @@
   const String NO_RECIPE_MSG = 'No recipe to show';
   const String SHARE = 'Share';
   const String RATE = 'Rate Recipe';
+  const String EDIT = 'Edit';
   const String REVIEW = 'Review';
   const String SAVE = 'Save';
   const String UNSAVE = 'Unsave';

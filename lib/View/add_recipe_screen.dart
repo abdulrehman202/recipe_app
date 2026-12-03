@@ -1,6 +1,7 @@
 import 'package:recipe_app/View/all_libs.dart';
 
 class AddRecipeScreen extends StatelessWidget {
+  Recipe? existingRecipe;
   TextEditingController textEditingController = TextEditingController();
   TextEditingController ingNameCtrlr = TextEditingController();
   FocusNode ingFocusNode = FocusNode();
@@ -8,14 +9,29 @@ class AddRecipeScreen extends StatelessWidget {
   TextEditingController ingQtyCtrlr = TextEditingController();
   TextEditingController procedureCtrlr = TextEditingController();
   TextEditingController timeController = TextEditingController();
-  AddRecipeScreen({super.key});
+  AddRecipeScreen({super.key, this.existingRecipe});
+  
+  initState() {
+    if (existingRecipe != null) {
+      textEditingController.text = existingRecipe!.name;
+      timeController.text = existingRecipe!.duration.toString();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (context) => AddRecipeProvider(),
       child: Consumer<AddRecipeProvider>(
-          builder: (context, recipe, _) => IgnorePointer(
+          builder: (context, recipe, _){
+            if (existingRecipe != null) {
+      textEditingController.text = existingRecipe!.name;
+      timeController.text = existingRecipe!.duration.toString();
+      recipe.ingredientsList = existingRecipe!.ingredients;
+      recipe.procedureList = existingRecipe!.procedure;
+      recipe.catIndex = existingRecipe!.categoryId!;
+    }
+            return IgnorePointer(
                 ignoring: recipe.loading,
                 child: Scaffold(
                   bottomNavigationBar: SafeArea(
@@ -37,6 +53,32 @@ class AddRecipeScreen extends StatelessWidget {
                                   } else if (recipe.procedureList.length < 3) {
                                     mySnackBar(context, ATLEAST_3_PROCEDURE);
                                   } else {
+
+                                    if(existingRecipe != null)
+                                    {
+                                      Recipe recipeObj = Recipe(
+                                        existingRecipe!.id,
+                                        textEditingController.text,
+                                        int.parse(timeController.text),
+                                        recipe.catIndex,
+                                        recipe.ingredientsList,
+                                        recipe.procedureList,
+                                        existingRecipe!.chefId,
+                                        existingRecipe!.totalRating,
+                                        existingRecipe!.usersWhoRated,
+                                        existingRecipe!.imgUrl,);
+                                      bool success =
+                                          await recipe.updateRecipe(
+                                              recipeObj);
+                                              
+                                              if(success){
+                                      Navigator.pop(context, recipeObj);
+                                    }
+                                    else{
+                                      mySnackBar(context, 'Failed o Update Recipe');
+                                    }
+                                    }
+                                    else{
                                     XFile? imageFile = await selectImage();
 
                                     String uid = await getUserId();
@@ -59,7 +101,7 @@ class AddRecipeScreen extends StatelessWidget {
                                     }, ifRight: (s) {
                                       Navigator.pop(context);
                                     });
-                                  }
+                                  }}
                                 },
                                 child: const Text('Add Recipe'))),
                   ),
@@ -67,7 +109,7 @@ class AddRecipeScreen extends StatelessWidget {
                   body: _body(context, recipe),
                   appBar: _appBar(),
                 ),
-              )),
+              );}),
     );
   }
 

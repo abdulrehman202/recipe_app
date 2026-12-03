@@ -15,10 +15,10 @@ class RecipeRepository {
     }
   }
 
-  Future<Either<String, String>> updateRecipe(Recipe recipe) async {
+  Future<Either<String, bool>> updateRecipe(Recipe recipe) async {
     try {
       await db.collection(collectionName).doc(recipe.id).update(recipe.toJson());
-      return const Right('OK');
+      return const Right(true);
     } on FirebaseException catch (e) {
       return Left(e.message ?? 'Error!');
     }
