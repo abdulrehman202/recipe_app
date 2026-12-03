@@ -1,7 +1,4 @@
-import 'dart:io';
 import 'dart:typed_data';
-import 'package:flutter_aws_s3_client/flutter_aws_s3_client.dart';
-import 'package:mime/mime.dart';
 import 'package:recipe_app/View/all_libs.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -20,18 +17,18 @@ class FileService {
 
     if (!isSessionExpired!) {
       try {
-        final bytes = await imageFile.readAsBytes();
+        // final bytes = await imageFile.readAsBytes();
+        final bytes = await XFile(imageFile.path).readAsBytes();
         final uuiidd = id;
         final fileExt = imageFile.path.split('.').last;
         final fileName = '${DateTime.now().toString()}.$fileExt';
-        final mimeType = 'image/$fileExt'; // lookupMimeType(imageFile.path);
         // var  o = await s3client.getObject(bucketName);
         StorageFileApi storageFileApi = supabase.storage.from(bucketName);
         String uploadPath = 'public/$dir/$uuiidd/$fileName';
         storageFileApi.uploadBinary(
           uploadPath,
           bytes,
-          fileOptions: FileOptions(contentType: mimeType),
+          fileOptions: const FileOptions(contentType: 'image/jpeg'),
         );
         
         String publicUrl = storageFileApi.getPublicUrl(uploadPath);

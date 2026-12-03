@@ -75,12 +75,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
     );
   }
 
-  Widget _infoRow(int reviewsCount) {
+  Widget _infoRow(int reviewsCount, int savedCount) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text('$reviewsCount Reviews'),
-        const Text('225 Saved'),
+        Text('$savedCount Saved'),
       ],
     );
   }
@@ -93,7 +93,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
         
         controller: _scrollController,
         children: [
-          _infoRow(provider.reviewsList.length),
+          _infoRow(provider.reviewsList.length, provider.saveNo),
           Container(
               margin: const EdgeInsets.only(top: 10.0),
               child: Text(

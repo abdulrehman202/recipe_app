@@ -74,7 +74,7 @@ class UserProfielScreen extends StatelessWidget {
                           'Chef',
                         )),
                         _bioRow(provider),
-                        _tabsRow(provider),
+                        // _tabsRow(provider),
                         const SizedBox(
                           height: 10,
                         ),

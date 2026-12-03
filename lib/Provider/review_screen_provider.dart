@@ -7,6 +7,7 @@ class ReviewProvider extends ChangeNotifier {
   bool success = false;
   UserProfile userProfile = UserProfile();
   String myUid = '';
+  int saveNo = 0;//Number of users who saved this recipe
 
   addReviewToList(Review review) {
     reviewsList.add(review);
@@ -36,10 +37,15 @@ class ReviewProvider extends ChangeNotifier {
     Either<String, List<Review>> res =
         await reviewRepository.getReviews(recipeId);
     myUid = await getUserId();
+    List<User> usersList = await userProfile.getAllUsers();
+    
     res.fold(
-        ifLeft: (ifLeft) {},
+        ifLeft: (ifLeft) {
+          saveNo = 0;
+        },
         ifRight: (list) {
           reviewsList.clear();
+          saveNo = usersList.where((user) => user.savedRecipes.contains(recipeId)).length;
           reviewsList.addAll(list);
           reviewsList.sort((a, b) => b.time.compareTo(a.time));
         });
