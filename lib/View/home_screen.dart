@@ -125,17 +125,30 @@ class _HomeSreenState extends State<HomeSreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Container(
+                                    width: double.infinity,
+                                    padding: const EdgeInsets.only(top: 10,right: 10,left: 10),
                                       margin: const EdgeInsets.only(bottom: 10),
-                                      child: Text(
-                                        'From the chefs you follow',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .headlineMedium!
-                                            .copyWith(
-                                                color: Colors.black,
-                                                fontSize: 25),
-                                      )),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(20),
+                                        color: Colors.blueAccent.withValues(alpha: 0.3)
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        spacing: 10,
+                                        children: [
+                                          Text(
+                                            'From the chefs you follow',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .headlineMedium!
+                                                .copyWith(
+                                                    color: Colors.black,
+                                                    fontSize: 25),
+                                          ),
+                                          const SizedBox(height: 10,),
                                   recipes(provider.myChefsRecipe, provider.me!.savedRecipes),
+                                        ],
+                                      )),
                                 ],
                               ),
                         provider.newRecipes.isEmpty
@@ -211,6 +224,7 @@ class _HomeSreenState extends State<HomeSreen> {
         : SizedBox(
             height: 300,
             child: ListView.builder(
+              padding: EdgeInsets.zero,
                 shrinkWrap: true,
                 itemCount: recipes.length,
                 scrollDirection: Axis.horizontal,
