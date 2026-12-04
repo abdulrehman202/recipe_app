@@ -47,7 +47,7 @@
   const String GOOD = 'Good';
   const String EXCELLENT = 'Excellent';
   
-  const String WELCOME_MSG = 'Welcome to recipe app. Let\'s get started!';
+  const String WELCOME_MSG = 'Ready to share Recipe & see other\'s?';
 
   const String RECIPE_NAME_REQUIRED = 'Recipe name required!';
   const String ATLEAST_3_INGREDIENTS = 'Recipe should have atleast 3 ingredients';

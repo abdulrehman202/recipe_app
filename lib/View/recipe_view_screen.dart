@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:recipe_app/View/all_libs.dart';
 import 'package:recipe_app/View/view_pdf.dart';
 import 'package:share_plus/share_plus.dart';
@@ -89,35 +88,19 @@ class RecipeViewScreen extends StatelessWidget {
   PreferredSizeWidget _appBar(RecipeViewProvider provider) {
     return AppBar(
       actions: [
-        IconButton(tooltip: 'Share Recipe', onPressed: ()async{await _shareRecipe();}, icon: const Icon(Icons.share),),
         IconButton(
-          tooltip: 'Download Recipe',
-          onPressed: ()async{
-            final navigator = Navigator.of(_scaffoldKey.currentState!.context); 
-          try{
-            mySnackBar(_scaffoldKey.currentState!.context, 'Downloading recipe...');
-            Uint8List fileData = await generatePDF(recipe);
-            await saveFile(recipe.name, fileData);
-            mySnackBar(_scaffoldKey.currentState!.context, 'Recipe downloaded!',
-            snackbarAction:  SnackBarAction(label: 'Open', onPressed: () async
-            {
-              try{
-              navigator.push(MaterialPageRoute(
-                builder: ((context) => PdfViewerScreen(fileData: fileData,)
-
-              )));}
-              catch(e)
-              {}
-            })
-            );
-          }
-          catch(e)
-          {
-            mySnackBar(_scaffoldKey.currentState!.context, 'Could not download recipe!');
-            print(e.toString());
-          }
-          
-          }, icon: const Icon(Icons.download)),
+          tooltip: 'Share Recipe',
+          onPressed: () async {
+            await _shareRecipe();
+          },
+          icon: const Icon(Icons.share),
+        ),
+        IconButton(
+            tooltip: 'Download Recipe',
+            onPressed: () async {
+              await _downloadRecipe();
+            },
+            icon: const Icon(Icons.download)),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 10),
           child: PopupMenuButton(
@@ -127,14 +110,18 @@ class RecipeViewScreen extends StatelessWidget {
                   value: SHARE, child: _popUpMenuTile(SHARE, Icons.share)),
               PopupMenuItem<String>(
                   value: provider.chef!.id == provider.myId ? EDIT : RATE,
-                  child: _popUpMenuTile(provider.chef!.id == provider.myId ? EDIT : RATE, provider.chef!.id == provider.myId ? Icons.edit : Icons.star)),
+                  child: _popUpMenuTile(
+                      provider.chef!.id == provider.myId ? EDIT : RATE,
+                      provider.chef!.id == provider.myId
+                          ? Icons.edit
+                          : Icons.star)),
               PopupMenuItem<String>(
                   value: REVIEW,
                   child: _popUpMenuTile(REVIEW, Icons.rate_review)),
               PopupMenuItem<String>(
                   value: isSAved ? UNSAVE : SAVE,
-                  child: _popUpMenuTile(isSAved ? UNSAVE : SAVE,
-                      Icons.bookmark_border_outlined)),
+                  child: _popUpMenuTile(
+                      isSAved ? UNSAVE : SAVE, Icons.bookmark_border_outlined)),
             ],
           ),
         )
@@ -147,7 +134,7 @@ class RecipeViewScreen extends StatelessWidget {
       children: [
         Icon(icon),
         Padding(
-          padding: const EdgeInsets.only(left: 10), 
+          padding: const EdgeInsets.only(left: 10),
           child: Text(txt),
         ),
       ],
@@ -184,10 +171,10 @@ class RecipeViewScreen extends StatelessWidget {
 
   void _share() {}
 
-  _rateRecipe(RecipeViewProvider provider)async {
+  _rateRecipe(RecipeViewProvider provider) async {
     late Rating previousRating;
     late int indexOfPreviousRating = 0;
-    bool alreadyRated =  recipe.usersWhoRated
+    bool alreadyRated = recipe.usersWhoRated
         .where((r) => r.uid.contains(provider.myId))
         .isNotEmpty;
     List<String> ratingComments = [
@@ -213,12 +200,10 @@ class RecipeViewScreen extends StatelessWidget {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: 
-              alreadyRated
+              title: alreadyRated
                   ? Container()
-                  : 
-                  Text(
-                     'Rate this Recipe',
+                  : Text(
+                      'Rate this Recipe',
                       style: Theme.of(_scaffoldKey.currentState!.context)
                           .textTheme
                           .displaySmall!
@@ -238,7 +223,7 @@ class RecipeViewScreen extends StatelessWidget {
                     child: StarRating(
                       size: 40.0,
                       rating: provider.rating,
-                      color:  YELLOW_LABEL_COLOR,
+                      color: YELLOW_LABEL_COLOR,
                       borderColor: Colors.grey,
                       starCount: 5,
                       onRatingChanged: (rating) => setState(() {
@@ -275,7 +260,7 @@ class RecipeViewScreen extends StatelessWidget {
                       Navigator.pop(_scaffoldKey.currentState!.context);
                     },
                     child: Center(
-                      child: provider.loading
+                        child: provider.loading
                             ? CustomProgressIndicator()
                             : const Text('Submit')))
               ],
@@ -370,10 +355,10 @@ class RecipeViewScreen extends StatelessWidget {
                     children: [
                       ClipOval(
                         child: SizedBox(
-                          width: 50,
-                          height: 50,
-                          child: CustomImageWidget(imgUrl: provider.chef!.profilePicURL)
-                        ),
+                            width: 50,
+                            height: 50,
+                            child: CustomImageWidget(
+                                imgUrl: provider.chef!.profilePicURL)),
                       ),
                       Expanded(
                         child: Column(
@@ -387,13 +372,14 @@ class RecipeViewScreen extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                             Row(
+                            Row(
                               children: [
                                 const Icon(
                                   Icons.location_on_sharp,
-                                  color:  BUTTON_COLOR,
+                                  color: BUTTON_COLOR,
                                 ),
-                                Text('${provider.chef!.city}, ${provider.chef!.country}')
+                                Text(
+                                    '${provider.chef!.city}, ${provider.chef!.country}')
                               ],
                             )
                           ],
@@ -415,9 +401,9 @@ class RecipeViewScreen extends StatelessWidget {
                                 alignment: Alignment.center,
                                 padding: const EdgeInsets.all(8.0),
                                 decoration: const BoxDecoration(
-                                    borderRadius: BorderRadius.all(
-                                        Radius.circular(10.0)),
-                                    color:  BUTTON_COLOR),
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10.0)),
+                                    color: BUTTON_COLOR),
                                 child: Text(
                                   provider.chef!.followers
                                           .contains(provider.myId)
@@ -455,7 +441,7 @@ class RecipeViewScreen extends StatelessWidget {
         selectedStyle: C2ChipStyle(
           padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.width * 0.1),
-          backgroundColor:  BUTTON_COLOR,
+          backgroundColor: BUTTON_COLOR,
           borderRadius: const BorderRadius.all(
             Radius.circular(10),
           ),
@@ -486,20 +472,40 @@ class RecipeViewScreen extends StatelessWidget {
             : recipe.procedure.length);
   }
 
-  void _edit(Recipe xrecipe)async
-  
-  {
+  void _edit(Recipe xrecipe) async {
     await Navigator.push(
         _scaffoldKey.currentState!.context,
         MaterialPageRoute(
             builder: (ctx) => AddRecipeScreen(
                   existingRecipe: xrecipe,
                 )));
-                
   }
 
-  _shareRecipe() async 
-  {
+  _downloadRecipe() async {
+    final navigator = Navigator.of(_scaffoldKey.currentState!.context);
+    try {
+      mySnackBar(_scaffoldKey.currentState!.context, 'Downloading recipe...');
+      Uint8List fileData = await generatePDF(recipe);
+      await saveFile(recipe.name, fileData);
+      mySnackBar(_scaffoldKey.currentState!.context, 'Recipe downloaded!',
+          snackbarAction: SnackBarAction(
+              label: 'Open',
+              onPressed: () async {
+                try {
+                  navigator.push(MaterialPageRoute(
+                      builder: ((context) => PdfViewerScreen(
+                            fileData: fileData,
+                          ))));
+                } catch (e) {}
+              }));
+    } catch (e) {
+      mySnackBar(
+          _scaffoldKey.currentState!.context, 'Could not download recipe!');
+      print(e.toString());
+    }
+  }
+
+  _shareRecipe() async {
     final bytes = await generatePDF(recipe);
 
     await SharePlus.instance.share(
@@ -508,6 +514,5 @@ class RecipeViewScreen extends StatelessWidget {
         text: 'Here is your PDF document.',
       ),
     );
-  
   }
 }

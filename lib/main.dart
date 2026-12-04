@@ -42,6 +42,8 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         title: 'Recipes',
         theme: ThemeData(
+          useMaterial3: true,
+          primaryColor: BUTTON_COLOR,
           scaffoldBackgroundColor: Colors.white,
           fontFamily: FONT_NAME,
           textTheme: TextTheme(
@@ -65,6 +67,7 @@ class MyApp extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               )),
+              
           filledButtonTheme: FilledButtonThemeData(style: _buttonStyle()),
           floatingActionButtonTheme: _floatingActionButtonThemeData(),
         ),

@@ -30,7 +30,7 @@ class UserProfielScreen extends StatelessWidget {
                 appBar: _appBar(),
                 body: RefreshIndicator(onRefresh: ()async{
                   
-                  
+          await user.fetchUser(uid);        
                 }, child: _body(user)) ,
               )),
     );
@@ -62,6 +62,7 @@ class UserProfielScreen extends StatelessWidget {
                   child: ListView(
                       controller: provider.scrollController,
                       children: [
+                        const SizedBox(height: 20,),
                         _headingRow(provider),
                         Container(
                             margin: const EdgeInsets.symmetric(vertical: 10.0),
