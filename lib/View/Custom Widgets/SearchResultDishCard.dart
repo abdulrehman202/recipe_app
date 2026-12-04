@@ -53,10 +53,7 @@ class _SearchResultDishCardState extends State<SearchResultDishCard> with Ticker
                   child: SizedBox(
                     width: double.infinity,
                     height: double.infinity,
-                    child: Image.asset(
-                       BASE_IMG_PATH +  SEARCH_DISH_IMAGE,
-                      fit: BoxFit.fill,
-                    ),
+                    child: CustomImageWidget(imgUrl: widget.recipe.imgUrl),
                   ),
                 ),
               ),
