@@ -105,9 +105,16 @@ class RecipeViewScreen extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 10),
           child: PopupMenuButton(
             onSelected: (value) => _doSomething(value, provider),
-            itemBuilder: (_) => <PopupMenuItem<String>>[
+            itemBuilder: (_) => provider.chef == null?<PopupMenuItem<String>>[
               PopupMenuItem<String>(
-                  value: SHARE, child: _popUpMenuTile(SHARE, Icons.share)),
+                  value: REVIEW,
+                  child: _popUpMenuTile(REVIEW, Icons.rate_review)),
+              PopupMenuItem<String>(
+                  value: isSAved ? UNSAVE : SAVE,
+                  child: _popUpMenuTile(
+                      isSAved ? UNSAVE : SAVE, Icons.bookmark_border_outlined)),
+            
+            ]: <PopupMenuItem<String>>[
               PopupMenuItem<String>(
                   value: provider.chef!.id == provider.myId ? EDIT : RATE,
                   child: _popUpMenuTile(
@@ -143,9 +150,6 @@ class RecipeViewScreen extends StatelessWidget {
 
   _doSomething(String value, RecipeViewProvider provider) {
     switch (value) {
-      case SHARE:
-        _share();
-        break;
 
       case RATE:
         _rateRecipe(provider);
@@ -168,8 +172,6 @@ class RecipeViewScreen extends StatelessWidget {
         break;
     }
   }
-
-  void _share() {}
 
   _rateRecipe(RecipeViewProvider provider) async {
     late Rating previousRating;

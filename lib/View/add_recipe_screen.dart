@@ -2,18 +2,14 @@ import 'package:recipe_app/View/Custom%20Widgets/UploadImageWidget.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
 class AddRecipeScreen extends StatefulWidget {
-  
   Recipe? existingRecipe;
   AddRecipeScreen({super.key, this.existingRecipe});
-  
-  
 
   @override
   State<AddRecipeScreen> createState() => _AddRecipeScreenState();
 }
 
 class _AddRecipeScreenState extends State<AddRecipeScreen> {
-  
   TextEditingController textEditingController = TextEditingController();
   TextEditingController ingNameCtrlr = TextEditingController();
   FocusNode ingFocusNode = FocusNode();
@@ -23,12 +19,12 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
   TextEditingController timeController = TextEditingController();
   File? recipeImage;
   bool fillFields = false;
-  
+
   @override
   initState() {
     super.initState();
-    
-      fillFields = widget.existingRecipe !=null;
+
+    fillFields = widget.existingRecipe != null;
     if (widget.existingRecipe != null) {
       textEditingController.text = widget.existingRecipe!.name;
       timeController.text = widget.existingRecipe!.duration.toString();
@@ -36,96 +32,102 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
   }
 
   @override
+  void dispose() {
+    textEditingController.dispose();
+    ingNameCtrlr.dispose();
+    ingQtyCtrlr.dispose();
+    procedureCtrlr.dispose();
+    timeController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (context) => AddRecipeProvider(),
-      child: Consumer<AddRecipeProvider>(
-          builder: (context, recipe, _){
-            if (fillFields) {
-      textEditingController.text = widget.existingRecipe!.name;
-      timeController.text = widget.existingRecipe!.duration.toString();
-      recipe.ingredientsList = widget.existingRecipe!.ingredients;
-      recipe.procedureList = widget.existingRecipe!.procedure;
-      recipe.catIndex = widget.existingRecipe!.categoryId!;
-      fillFields = false;
-    }
-            return IgnorePointer(
-                ignoring: recipe.loading,
-                child: Scaffold(
-                  bottomNavigationBar: SafeArea(
-                    child: Container(
-                        margin: const EdgeInsets.symmetric(
-                            horizontal: 10.0, vertical: 5.0),
-                        child: recipe.loading
-                            ? CustomProgressIndicator()
-                            : FilledButton(
-                                onPressed: () async {
-                                  if (recipe.catIndex == -1) {
-                                    mySnackBar(context, CATEGORY_REQUIRED);
-                                  } else if (textEditingController
-                                      .text.isEmpty) {
-                                    mySnackBar(context, RECIPE_NAME_REQUIRED);
-                                  } else if (recipe.ingredientsList.length <
-                                      3) {
-                                    mySnackBar(context, ATLEAST_3_INGREDIENTS);
-                                  } else if (recipe.procedureList.length < 3) {
-                                    mySnackBar(context, ATLEAST_3_PROCEDURE);
-                                  } else {
+      child: Consumer<AddRecipeProvider>(builder: (context, recipe, _) {
+        if (fillFields) {
+          textEditingController.text = widget.existingRecipe!.name;
+          timeController.text = widget.existingRecipe!.duration.toString();
+          recipe.ingredientsList = widget.existingRecipe!.ingredients;
+          recipe.procedureList = widget.existingRecipe!.procedure;
+          recipe.catIndex = widget.existingRecipe!.categoryId!;
+          fillFields = false;
+        }
+        return IgnorePointer(
+          ignoring: recipe.loading,
+          child: Scaffold(
+            bottomNavigationBar: SafeArea(
+              child: Container(
+                  margin: const EdgeInsets.symmetric(
+                      horizontal: 10.0, vertical: 5.0),
+                  child: recipe.loading
+                      ? CustomProgressIndicator()
+                      : FilledButton(
+                          onPressed: () async {
+                            if (recipe.catIndex == -1) {
+                              mySnackBar(context, CATEGORY_REQUIRED);
+                            } else if (textEditingController.text.isEmpty) {
+                              mySnackBar(context, RECIPE_NAME_REQUIRED);
+                            } else if (recipe.ingredientsList.length < 3) {
+                              mySnackBar(context, ATLEAST_3_INGREDIENTS);
+                            } else if (recipe.procedureList.length < 3) {
+                              mySnackBar(context, ATLEAST_3_PROCEDURE);
+                            } else {
+                              if (widget.existingRecipe != null) {
+                                Recipe recipeObj = Recipe(
+                                  widget.existingRecipe!.id,
+                                  textEditingController.text,
+                                  int.parse(timeController.text),
+                                  recipe.catIndex,
+                                  recipe.ingredientsList,
+                                  recipe.procedureList,
+                                  widget.existingRecipe!.chefId,
+                                  widget.existingRecipe!.totalRating,
+                                  widget.existingRecipe!.usersWhoRated,
+                                  widget.existingRecipe!.imgUrl,
+                                );
+                                bool success =
+                                    await recipe.updateRecipe(recipeObj);
 
-                                    if(widget.existingRecipe != null)
-                                    {
-                                      Recipe recipeObj = Recipe(
-                                        widget.existingRecipe!.id,
-                                        textEditingController.text,
-                                        int.parse(timeController.text),
-                                        recipe.catIndex,
-                                        recipe.ingredientsList,
-                                        recipe.procedureList,
-                                        widget.existingRecipe!.chefId,
-                                        widget.existingRecipe!.totalRating,
-                                        widget.existingRecipe!.usersWhoRated,
-                                        widget.existingRecipe!.imgUrl,);
-                                      bool success =
-                                          await recipe.updateRecipe(
-                                              recipeObj);
-                                              
-                                              if(success){
-                                      Navigator.pop(context, recipeObj);
-                                    }
-                                    else{
-                                      mySnackBar(context, 'Failed o Update Recipe');
-                                    }
-                                    }
-                                    else{
-                                    String uid = await getUserId();
-                                    Recipe recipeObj = Recipe(
-                                        '0',
-                                        textEditingController.text,
-                                        int.parse(timeController.text),
-                                        recipe.catIndex,
-                                        recipe.ingredientsList,
-                                        recipe.procedureList,
-                                        uid,
-                                        0,
-                                        [],
-                                        '');
-                                    Either<String, String> res =
-                                        await recipe.addRecipe(
-                                            recipeObj, recipeImage);
-                                    res.fold(ifLeft: (s) {
-                                      mySnackBar(context, s);
-                                    }, ifRight: (s) {
-                                      Navigator.pop(context);
-                                    });
-                                  }}
-                                },
-                                child: Text( widget.existingRecipe !=null? 'Update Recipe' :'Add Recipe'))),
-                  ),
-                  backgroundColor: Colors.white,
-                  body: _body(context, recipe),
-                  appBar: _appBar(),
-                ),
-              );}),
+                                if (success) {
+                                  Navigator.pop(context, recipeObj);
+                                } else {
+                                  mySnackBar(context, 'Failed o Update Recipe');
+                                }
+                              } else {
+                                String uid = await getUserId();
+                                Recipe recipeObj = Recipe(
+                                    '0',
+                                    textEditingController.text,
+                                    int.parse(timeController.text),
+                                    recipe.catIndex,
+                                    recipe.ingredientsList,
+                                    recipe.procedureList,
+                                    uid,
+                                    0,
+                                    [],
+                                    '');
+                                Either<String, String> res = await recipe
+                                    .addRecipe(recipeObj, recipeImage);
+                                res.fold(ifLeft: (s) {
+                                  mySnackBar(context, s);
+                                }, ifRight: (s) {
+                                  Navigator.pop(context);
+                                });
+                              }
+                            }
+                          },
+                          child: Text(widget.existingRecipe != null
+                              ? 'Update Recipe'
+                              : 'Add Recipe'))),
+            ),
+            backgroundColor: Colors.white,
+            body: _body(context, recipe),
+            appBar: _appBar(),
+          ),
+        );
+      }),
     );
   }
 
@@ -235,12 +237,10 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               slivers: <Widget>[
                 SliverToBoxAdapter(
                   child: UploadImageWidget(
-                    picSize: 300
-                    ,
-                    onImageSelected: (image)
-                  {
-                      recipeImage = image;
-                  }),
+                      picSize: 300,
+                      onImageSelected: (image) {
+                        recipeImage = image;
+                      }),
                 ),
                 SliverToBoxAdapter(
                   child: ListTile(

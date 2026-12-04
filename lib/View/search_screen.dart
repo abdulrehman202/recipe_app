@@ -23,6 +23,13 @@ class _SearchScreenState extends State<SearchScreen> {
   List<Recipe> searchResultList = [];
 
   FilterParams filterResultObl = FilterParams(0, []);
+  
+  @override
+  void dispose() {
+    txtController.dispose();
+    super.dispose();
+  }
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
