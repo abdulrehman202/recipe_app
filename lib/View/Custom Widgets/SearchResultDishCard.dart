@@ -19,6 +19,13 @@ class _SearchResultDishCardState extends State<SearchResultDishCard> with Ticker
     _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 500));
     _animationController.forward();
   }
+  
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    _animationController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

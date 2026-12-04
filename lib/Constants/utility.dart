@@ -1,6 +1,12 @@
+import 'dart:typed_data';
+
+import 'package:http/http.dart' as http;
+import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:recipe_app/View/all_libs.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../View/pdf_page.dart';
 
  Future<String> getUserId() async
 {
@@ -104,43 +110,42 @@ extension MonthName on int {
 }
 
 Future<File> generatePDF(Recipe recipe) async {
+  Uint8List bytes;
+  try{
+  final response = await http.get(Uri.parse(recipe.imgUrl));
+  bytes = response.bodyBytes;}
+  catch(e)
+  {
+    bytes = Uint8List(0);
+  }
   try{
     final pdf = pw.Document(
     title: recipe.name
   );
 
   pdf.addPage(
-    pw.Page(
-      build: (pw.Context context) => pw.Center(
-        child: pw.Column(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            pw.Text(recipe.name),
-            pw.Text('Ingredients'),
-            pw.ListView.builder(
-              itemCount: recipe.ingredients.length,
-              itemBuilder: (context, index) => pw.Text('${index+1} ${recipe.ingredients[index].name}'),
-              
-            ),
-
-            pw.Text('Procedure'),
-            pw.ListView.builder(
-              itemCount: recipe.procedure.length,
-              itemBuilder: (context, index) => pw.Text('${index+1} ${recipe.procedure[index].procedure}'),
-            ),
-          ]
-
-        ),
-      ),
+    pw.MultiPage(
+      pageFormat: PdfPageFormat.a4,
+      build: (pw.Context context) => [
+        bytes.isEmpty ? pw.SizedBox() : pw.Container(
+          decoration: pw.BoxDecoration(
+            borderRadius: pw.BorderRadius.circular(10)
+          ),
+          child:pw.Header(child: pw.Image(pw.MemoryImage(bytes), fit: pw.BoxFit.fill) )
+        ) ,
+        PDFPage(recipe: recipe),]
     ),
   );
   
   String path  =  await getFilePath();
   
-  final file = File('$path/${recipe.id}.pdf');
+  final file = File('$path/${recipe.name}.pdf');
   await file.writeAsBytes(await pdf.save());
   return file;}
-  catch(e){rethrow;}
+  catch(e){
+    
+    rethrow;
+    }
 }
 
 Future<String> getFilePath()async

@@ -23,6 +23,12 @@ class _RecipeCardState extends State<RecipeCard> with TickerProviderStateMixin {
   }
 
   @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     netRating =  getNetRating(widget.recipe.totalRating , widget.recipe.usersWhoRated.length);
     return AnimatedBuilder(
