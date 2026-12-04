@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:recipe_app/View/all_libs.dart';
 import 'package:recipe_app/View/view_pdf.dart';
+import 'package:share_plus/share_plus.dart';
 
 class RecipeViewScreen extends StatelessWidget {
   final GlobalKey<ShakeWidgetState> keyShake = GlobalKey<ShakeWidgetState>();
@@ -88,20 +89,21 @@ class RecipeViewScreen extends StatelessWidget {
   PreferredSizeWidget _appBar(RecipeViewProvider provider) {
     return AppBar(
       actions: [
+        IconButton(tooltip: 'Share Recipe', onPressed: ()async{await _shareRecipe();}, icon: const Icon(Icons.share),),
         IconButton(
           tooltip: 'Download Recipe',
           onPressed: ()async{
             final navigator = Navigator.of(_scaffoldKey.currentState!.context); 
           try{
             mySnackBar(_scaffoldKey.currentState!.context, 'Downloading recipe...');
-            File file = await generatePDF(recipe);
+            Uint8List fileData = await generatePDF(recipe);
+            await saveFile(recipe.name, fileData);
             mySnackBar(_scaffoldKey.currentState!.context, 'Recipe downloaded!',
             snackbarAction:  SnackBarAction(label: 'Open', onPressed: () async
             {
-              Uint8List data = await file.readAsBytes();
               try{
               navigator.push(MaterialPageRoute(
-                builder: ((context) => PdfViewerScreen(fileData: data,)
+                builder: ((context) => PdfViewerScreen(fileData: fileData,)
 
               )));}
               catch(e)
@@ -494,5 +496,18 @@ class RecipeViewScreen extends StatelessWidget {
                   existingRecipe: xrecipe,
                 )));
                 
+  }
+
+  _shareRecipe() async 
+  {
+    final bytes = await generatePDF(recipe);
+
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile.fromData(bytes, mimeType: 'application/pdf')],
+        text: 'Here is your PDF document.',
+      ),
+    );
+  
   }
 }

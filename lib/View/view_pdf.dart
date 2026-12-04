@@ -11,9 +11,7 @@ class PdfViewerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('PDF Document'),actions: [
-        IconButton(onPressed: (){}, icon: const Icon(Icons.share))
-      ],),
+      appBar: AppBar(title: const Text('PDF Document')),
       body: PDFView(
         pdfData: fileData,
         enableSwipe: true,

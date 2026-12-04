@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:pdf/widgets.dart';
 import 'package:recipe_app/View/all_libs.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -109,7 +110,7 @@ extension MonthName on int {
   }
 }
 
-Future<File> generatePDF(Recipe recipe) async {
+Future<Uint8List> generatePDF(Recipe recipe) async {
   
   Uint8List bytes;
   try{
@@ -138,16 +139,23 @@ Future<File> generatePDF(Recipe recipe) async {
     ),
   );
   
-  String path  =  await getFilePath();
+  Uint8List pdfFile = await pdf.save();
+  return pdfFile;
   
-  final file = File('$path/${recipe.name} (2).pdf');
-  await file.writeAsBytes(await pdf.save());
-  return file;
   }
   catch(e){
     
     rethrow;
     }
+}
+
+Future<File> saveFile(String fileName, Uint8List fileData) async 
+{
+  String path  =  await getFilePath();
+  
+  final file = File('$path/$fileName (2).pdf');
+  await file.writeAsBytes(fileData);
+  return file;
 }
 
 Future<String> getFilePath()async
