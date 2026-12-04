@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:recipe_app/View/all_libs.dart';
+import 'package:recipe_app/View/view_pdf.dart';
 
 class RecipeViewScreen extends StatelessWidget {
   final GlobalKey<ShakeWidgetState> keyShake = GlobalKey<ShakeWidgetState>();
@@ -88,10 +91,23 @@ class RecipeViewScreen extends StatelessWidget {
         IconButton(
           tooltip: 'Download Recipe',
           onPressed: ()async{
+            final navigator = Navigator.of(_scaffoldKey.currentState!.context); 
           try{
             mySnackBar(_scaffoldKey.currentState!.context, 'Downloading recipe...');
-          await generatePDF(recipe);
-            mySnackBar(_scaffoldKey.currentState!.context, 'Recipe downloaded!');
+            File file = await generatePDF(recipe);
+            mySnackBar(_scaffoldKey.currentState!.context, 'Recipe downloaded!',
+            snackbarAction:  SnackBarAction(label: 'Open', onPressed: () async
+            {
+              Uint8List data = await file.readAsBytes();
+              try{
+              navigator.push(MaterialPageRoute(
+                builder: ((context) => PdfViewerScreen(fileData: data,)
+
+              )));}
+              catch(e)
+              {}
+            })
+            );
           }
           catch(e)
           {
@@ -471,13 +487,12 @@ class RecipeViewScreen extends StatelessWidget {
   void _edit(Recipe xrecipe)async
   
   {
-    Recipe changedRecipe = await Navigator.push(
+    await Navigator.push(
         _scaffoldKey.currentState!.context,
         MaterialPageRoute(
             builder: (ctx) => AddRecipeScreen(
                   existingRecipe: xrecipe,
                 )));
-    recipe = changedRecipe;
                 
   }
 }

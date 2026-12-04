@@ -28,7 +28,10 @@ class UserProfielScreen extends StatelessWidget {
                           color: Colors.white,
                         )),
                 appBar: _appBar(),
-                body: _body(user),
+                body: RefreshIndicator(onRefresh: ()async{
+                  
+                  
+                }, child: _body(user)) ,
               )),
     );
   }

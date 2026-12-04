@@ -110,6 +110,7 @@ extension MonthName on int {
 }
 
 Future<File> generatePDF(Recipe recipe) async {
+  
   Uint8List bytes;
   try{
   final response = await http.get(Uri.parse(recipe.imgUrl));
@@ -139,9 +140,10 @@ Future<File> generatePDF(Recipe recipe) async {
   
   String path  =  await getFilePath();
   
-  final file = File('$path/${recipe.name}.pdf');
+  final file = File('$path/${recipe.name} (2).pdf');
   await file.writeAsBytes(await pdf.save());
-  return file;}
+  return file;
+  }
   catch(e){
     
     rethrow;

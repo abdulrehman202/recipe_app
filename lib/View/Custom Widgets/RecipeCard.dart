@@ -18,7 +18,7 @@ class _RecipeCardState extends State<RecipeCard> with TickerProviderStateMixin {
   void initState() {
     // TODO: implement initState
     super.initState();
-    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 1200));
+    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 500));
     _animationController.forward();
   }
 

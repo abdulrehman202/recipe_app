@@ -1,7 +1,18 @@
 import 'package:recipe_app/View/all_libs.dart';
 
-class AddRecipeScreen extends StatelessWidget {
+class AddRecipeScreen extends StatefulWidget {
+  
   Recipe? existingRecipe;
+  AddRecipeScreen({super.key, this.existingRecipe});
+  
+  
+
+  @override
+  State<AddRecipeScreen> createState() => _AddRecipeScreenState();
+}
+
+class _AddRecipeScreenState extends State<AddRecipeScreen> {
+  
   TextEditingController textEditingController = TextEditingController();
   TextEditingController ingNameCtrlr = TextEditingController();
   FocusNode ingFocusNode = FocusNode();
@@ -9,12 +20,17 @@ class AddRecipeScreen extends StatelessWidget {
   TextEditingController ingQtyCtrlr = TextEditingController();
   TextEditingController procedureCtrlr = TextEditingController();
   TextEditingController timeController = TextEditingController();
-  AddRecipeScreen({super.key, this.existingRecipe});
   
+  bool fillFields = false;
+  
+  @override
   initState() {
-    if (existingRecipe != null) {
-      textEditingController.text = existingRecipe!.name;
-      timeController.text = existingRecipe!.duration.toString();
+    super.initState();
+    
+      fillFields = widget.existingRecipe !=null;
+    if (widget.existingRecipe != null) {
+      textEditingController.text = widget.existingRecipe!.name;
+      timeController.text = widget.existingRecipe!.duration.toString();
     }
   }
 
@@ -24,12 +40,13 @@ class AddRecipeScreen extends StatelessWidget {
       create: (context) => AddRecipeProvider(),
       child: Consumer<AddRecipeProvider>(
           builder: (context, recipe, _){
-            if (existingRecipe != null) {
-      textEditingController.text = existingRecipe!.name;
-      timeController.text = existingRecipe!.duration.toString();
-      recipe.ingredientsList = existingRecipe!.ingredients;
-      recipe.procedureList = existingRecipe!.procedure;
-      recipe.catIndex = existingRecipe!.categoryId!;
+            if (fillFields) {
+      textEditingController.text = widget.existingRecipe!.name;
+      timeController.text = widget.existingRecipe!.duration.toString();
+      recipe.ingredientsList = widget.existingRecipe!.ingredients;
+      recipe.procedureList = widget.existingRecipe!.procedure;
+      recipe.catIndex = widget.existingRecipe!.categoryId!;
+      fillFields = false;
     }
             return IgnorePointer(
                 ignoring: recipe.loading,
@@ -54,19 +71,19 @@ class AddRecipeScreen extends StatelessWidget {
                                     mySnackBar(context, ATLEAST_3_PROCEDURE);
                                   } else {
 
-                                    if(existingRecipe != null)
+                                    if(widget.existingRecipe != null)
                                     {
                                       Recipe recipeObj = Recipe(
-                                        existingRecipe!.id,
+                                        widget.existingRecipe!.id,
                                         textEditingController.text,
                                         int.parse(timeController.text),
                                         recipe.catIndex,
                                         recipe.ingredientsList,
                                         recipe.procedureList,
-                                        existingRecipe!.chefId,
-                                        existingRecipe!.totalRating,
-                                        existingRecipe!.usersWhoRated,
-                                        existingRecipe!.imgUrl,);
+                                        widget.existingRecipe!.chefId,
+                                        widget.existingRecipe!.totalRating,
+                                        widget.existingRecipe!.usersWhoRated,
+                                        widget.existingRecipe!.imgUrl,);
                                       bool success =
                                           await recipe.updateRecipe(
                                               recipeObj);
