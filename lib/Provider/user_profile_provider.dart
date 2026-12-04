@@ -51,15 +51,15 @@ class UserProfileProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  uploadPic(File image) async {
+  uploadPic(File? image) async {
     try {
       FileService fileServiceUser = FileService(PROFILE_IMAGE_DIR, user!.id);
       String url = await fileServiceUser.uploadFile(image) ?? '';
-      if (url != '') {
+      // if (url != '') {
         user!.profilePicURL = url;
         await userProfile.updateUserDetails(user!);
         notifyListeners();
-      }
+      // }
     } catch (e) {
       print(e.toString());
       //

@@ -8,7 +8,8 @@ import 'package:recipe_app/View/all_libs.dart';
 class UploadImageWidget extends StatefulWidget {
   Function(File?) onImageSelected;
    double picSize;
-  UploadImageWidget({super.key, required this.onImageSelected, this.picSize = 125});
+   String? existingImageUrl;
+  UploadImageWidget({super.key, required this.onImageSelected, this.picSize = 125, this.existingImageUrl});
 
   @override
   State<UploadImageWidget> createState() => _UploadImageWidgetState();
@@ -29,7 +30,7 @@ class _UploadImageWidgetState extends State<UploadImageWidget> {
                     child: SizedBox(
                 height: widget.picSize,
                 width: widget.picSize,
-                      child: profilePicture==null? Image.asset(
+                      child: profilePicture==null? widget.existingImageUrl!=null?CustomImageWidget(imgUrl: widget.existingImageUrl!, cBoxFit: BoxFit.contain) : Image.asset(
                         BASE_IMG_PATH + PROFILE_IMAGE_ICON,
                         errorBuilder: (ctx, o, st) =>
                             const DefaultProfileImageWidget(),
@@ -66,12 +67,12 @@ class _UploadImageWidgetState extends State<UploadImageWidget> {
             const SizedBox(
               height: 10,
             ),
-            profilePicture!=null? Center(
+            profilePicture!=null || (widget.existingImageUrl!=null && widget.existingImageUrl!.isNotEmpty)? Center(
               child: GestureDetector(
                 onTap: (){
                   setState(() {
                     profilePicture = null;
-                    
+                    widget.existingImageUrl = null;
                   });
                   widget.onImageSelected(profilePicture);
                 },

@@ -5,9 +5,7 @@ class SearchFieldButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-    margin: const EdgeInsets.symmetric( horizontal: 10),
-    child: const TextField(
+    return const TextField(
       enabled: false,
       decoration: InputDecoration(
         prefixIcon: Icon(Icons.search),
@@ -22,7 +20,6 @@ class SearchFieldButton extends StatelessWidget {
             borderSide: BorderSide(color:  GREY_LABEL_COLOR),
             borderRadius: BorderRadius.all(Radius.circular(10))),
       ),
-    ),
-        );
+    );
   }
 }

@@ -1,4 +1,5 @@
 
+import 'package:recipe_app/View/Custom%20Widgets/UploadImageWidget.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
 class UserProfielScreen extends StatelessWidget {
@@ -105,13 +106,28 @@ class UserProfielScreen extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+      
         ClipOval(
           child: GestureDetector(
-            onTap: () async {
-              final imageFile = await selectImage();
-              if(imageFile!=null){
-              await provider.uploadPic(File(imageFile.path));
-            }},
+            onLongPress: () async {
+              await showDialog(
+                  context: ctx,
+                  builder: (ctx) => AlertDialog(
+                        title: const Text('Profile Picture',style: TextStyle(color: Colors.black),),
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            UploadImageWidget(
+                              picSize: 250,
+                              existingImageUrl: provider.user!.profilePicURL,
+                              onImageSelected: (image) async {
+                                await provider.uploadPic(image);
+                              },
+                            ),
+                          ],
+                        ),
+                      ));
+              },
             child: Container(
               color: const Color(0xffD9D9D9),
               height: size,
