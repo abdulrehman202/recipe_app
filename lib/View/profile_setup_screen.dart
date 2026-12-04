@@ -1,3 +1,4 @@
+import 'package:recipe_app/View/Custom%20Widgets/UploadImageWidget.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
 class ProfileSetupScreen extends StatelessWidget {
@@ -86,18 +87,12 @@ class ProfileSetupScreen extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0),
         child: ListView(
-          // mainAxisAlignment: MainAxisAlignment.center,
+          // mainAxisAlignment: MainAxisAlignment.center, 
           children: [
-            profilePictureWidget(provider),
-            const SizedBox(
-              height: 10,
-            ),
-            provider.profilePicture!=null? Center(
-              child: GestureDetector(
-                onTap: ()=>provider.updatePickProfilePicture(null),
-                child: const Text('Remove Picture', style: TextStyle(color: Colors.red),),
-              ),
-            ):Container(),
+            UploadImageWidget(onImageSelected: (onImageSelected)
+            {
+              provider.profilePicture = onImageSelected;
+            }),
             myLocation(),
             CustomTextField(
               lbl: 'Full Name',
