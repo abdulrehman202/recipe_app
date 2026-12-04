@@ -1,6 +1,6 @@
-
 import 'package:recipe_app/View/Custom%20Widgets/FilterButton.dart';
 import 'package:recipe_app/View/all_libs.dart';
+
 class FilterParams {
   int? selectedRating;
   List<int> selectedCategories;
@@ -11,7 +11,8 @@ class FilterParams {
 class SearchScreen extends StatefulWidget {
   List<Recipe> allRecipesList;
   List<User> chefsList;
-  SearchScreen({super.key, required this.allRecipesList, required this.chefsList});
+  SearchScreen(
+      {super.key, required this.allRecipesList, required this.chefsList});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -23,13 +24,13 @@ class _SearchScreenState extends State<SearchScreen> {
   List<Recipe> searchResultList = [];
 
   FilterParams filterResultObl = FilterParams(0, []);
-  
+
   @override
   void dispose() {
     txtController.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,47 +80,49 @@ class _SearchScreenState extends State<SearchScreen> {
           )),
           FilterButton(
               descendants: GestureDetector(
-                onTap: () async {
-                  var result = await showModalBottomSheet(
-                      context: _scaffoldKey.currentState!.context,
-                      builder: (context) => FilterSheet(
-                          selectedRating: filterResultObl.selectedRating,
-                          selectedCategory: filterResultObl.selectedCategories),
-                      enableDrag: true,
-                      isScrollControlled: true);
+            onTap: () async {
+              var result = await showModalBottomSheet(
+                  context: _scaffoldKey.currentState!.context,
+                  builder: (context) => FilterSheet(
+                      selectedRating: filterResultObl.selectedRating,
+                      selectedCategory: filterResultObl.selectedCategories),
+                  enableDrag: true,
+                  isScrollControlled: true);
 
-                  filterResultObl.selectedRating = result[0];
-                  filterResultObl.selectedCategories = result[1];
+              if (result != null) {
+                txtController.text = '';
+                filterResultObl.selectedRating = result[0];
+                filterResultObl.selectedCategories = result[1];
 
-                  List<Recipe> temp = widget.allRecipesList;
+                List<Recipe> temp = widget.allRecipesList;
 
-                  if (filterResultObl.selectedRating != null) {
-                    temp = temp
-                        .where((r) =>
-                             getNetRating(
-                                r.totalRating, r.usersWhoRated.length) >=
-                            filterResultObl.selectedRating! + 1)
-                        .toList();
-                  }
+                if (filterResultObl.selectedRating != null) {
+                  temp = temp
+                      .where((r) =>
+                          getNetRating(r.totalRating, r.usersWhoRated.length) >=
+                          filterResultObl.selectedRating! + 1)
+                      .toList();
+                }
 
-                  if (filterResultObl.selectedCategories.isNotEmpty) {
-                    temp = temp
-                        .where((r) => filterResultObl.selectedCategories
-                            .contains(r.categoryId))
-                        .toList();
-                  }
+                if (filterResultObl.selectedCategories.isNotEmpty) {
+                  temp = temp
+                      .where((r) => filterResultObl.selectedCategories
+                          .contains(r.categoryId))
+                      .toList();
+                }
 
-                  setState(() {
-                    searchResultList = temp;
-                  });
-                },
-                child: const ImageIcon(
-                  AssetImage(
-                     BASE_IMG_PATH +  FILTER_ICON,
-                  ),
-                  color: Colors.white,
-                ),
-              ))
+                setState(() {
+                  searchResultList = temp;
+                });
+              }
+            },
+            child: const ImageIcon(
+              AssetImage(
+                BASE_IMG_PATH + FILTER_ICON,
+              ),
+              color: Colors.white,
+            ),
+          ))
         ],
       ),
     );
@@ -134,8 +137,8 @@ class _SearchScreenState extends State<SearchScreen> {
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2),
           itemBuilder: (c, i) {
-            
-            int chefIndex = widget.chefsList.indexWhere((c)=>c.id == searchResultList[i].chefId);
+            int chefIndex = widget.chefsList
+                .indexWhere((c) => c.id == searchResultList[i].chefId);
             String chefName = widget.chefsList[chefIndex].name;
             return Container(
                 margin: i % 2 == 0
@@ -147,7 +150,8 @@ class _SearchScreenState extends State<SearchScreen> {
                         MaterialPageRoute(
                             builder: (ctx) =>
                                 RecipeViewScreen(recipe: searchResultList[i]))),
-                    child: SearchResultDishCard(recipe: searchResultList[i], name: chefName)));
+                    child: SearchResultDishCard(
+                        recipe: searchResultList[i], name: chefName)));
           }),
     );
   }

@@ -34,7 +34,7 @@ class _SearchFieldState extends State<SearchField> with TickerProviderStateMixin
         return Container(
           margin: EdgeInsets.only(right: 20,top: 100 - (100*_animationController!.value)),
           child: TextField(
-            autofocus: true,
+            autofocus: false,
             controller: widget.controller,
             onChanged: (value) => widget.callback(value),
             decoration: const InputDecoration(
