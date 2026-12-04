@@ -41,16 +41,15 @@ class AddRecipeProvider extends ChangeNotifier
     notifyListeners();
   }
 
-  Future<Either<String, String>> addRecipe(Recipe recipe, File recipeImg) async
+  Future<Either<String, String>> addRecipe(Recipe recipe, File? recipegImg) async
   {
-    File imgToUpload = recipeImg;
     toggleLoader();
 
     
     Either<String, String> res = await recipeRepository.addRecipe(recipe);
     res.fold(ifLeft: (value){},ifRight: (recipeId)async{
       recipe.id = recipeId;
-    await uploadRecipePic(recipe, imgToUpload);
+    await uploadRecipePic(recipe, recipegImg);
     });
     toggleLoader();
     return  res;
@@ -64,7 +63,7 @@ class AddRecipeProvider extends ChangeNotifier
     return await res.fold(ifLeft: (value)=>false,ifRight: (ok)=>true);
   } 
 
-  uploadRecipePic(Recipe recipe, File file)async
+  uploadRecipePic(Recipe recipe, File? file)async
   {
     FileService fileService = FileService(RECIPE_IMAGE_DIR, recipe.id); 
     String publicUrl = await fileService.uploadFile(file)??'';

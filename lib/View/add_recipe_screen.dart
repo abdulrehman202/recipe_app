@@ -1,3 +1,4 @@
+import 'package:recipe_app/View/Custom%20Widgets/UploadImageWidget.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
 class AddRecipeScreen extends StatefulWidget {
@@ -20,7 +21,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
   TextEditingController ingQtyCtrlr = TextEditingController();
   TextEditingController procedureCtrlr = TextEditingController();
   TextEditingController timeController = TextEditingController();
-  
+  File? recipeImage;
   bool fillFields = false;
   
   @override
@@ -96,8 +97,6 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                                     }
                                     }
                                     else{
-                                    XFile? imageFile = await selectImage();
-
                                     String uid = await getUserId();
                                     Recipe recipeObj = Recipe(
                                         '0',
@@ -112,7 +111,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                                         '');
                                     Either<String, String> res =
                                         await recipe.addRecipe(
-                                            recipeObj, File(imageFile!.path));
+                                            recipeObj, recipeImage);
                                     res.fold(ifLeft: (s) {
                                       mySnackBar(context, s);
                                     }, ifRight: (s) {
@@ -120,7 +119,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                                     });
                                   }}
                                 },
-                                child: const Text('Add Recipe'))),
+                                child: Text( widget.existingRecipe !=null? 'Update Recipe' :'Add Recipe'))),
                   ),
                   backgroundColor: Colors.white,
                   body: _body(context, recipe),
@@ -234,6 +233,15 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
           child: CustomScrollView(
               controller: recipe.scrollController,
               slivers: <Widget>[
+                SliverToBoxAdapter(
+                  child: UploadImageWidget(
+                    picSize: 300
+                    ,
+                    onImageSelected: (image)
+                  {
+                      recipeImage = image;
+                  }),
+                ),
                 SliverToBoxAdapter(
                   child: ListTile(
                     onTap: () async {

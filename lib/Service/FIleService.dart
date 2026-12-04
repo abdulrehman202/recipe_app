@@ -8,7 +8,12 @@ class FileService {
   String id;
   FileService(this.dir,this.id);
 
-  Future<String?> uploadFile(File imageFile) async {
+  Future<String?> uploadFile(File? imageFile) async {
+    if(imageFile == null)
+    {
+      return '';
+    }
+    
     final supabase = Supabase.instance.client;
 
 // Check if the session is valid.

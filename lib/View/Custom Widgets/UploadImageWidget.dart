@@ -7,7 +7,8 @@ import 'package:recipe_app/View/all_libs.dart';
 
 class UploadImageWidget extends StatefulWidget {
   Function(File?) onImageSelected;
-  UploadImageWidget({super.key, required this.onImageSelected});
+   double picSize;
+  UploadImageWidget({super.key, required this.onImageSelected, this.picSize = 125});
 
   @override
   State<UploadImageWidget> createState() => _UploadImageWidgetState();
@@ -20,39 +21,14 @@ class _UploadImageWidgetState extends State<UploadImageWidget> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _profilePictureWidget(),
-            const SizedBox(
-              height: 10,
-            ),
-            profilePicture!=null? Center(
-              child: GestureDetector(
-                onTap: (){
-                  setState(() {
-                    profilePicture = null;
-                    
-                  });
-                  widget.onImageSelected(profilePicture);
-                },
-                child: const Text('Remove Picture', style: TextStyle(color: Colors.red),),
-              ),
-            ):Container(),
-      ],
-    );
-  }
-
-
-  Widget _profilePictureWidget( )
-  {
-    double picSize = 125;
-    return 
-            Center(
+        Center(
               child: Stack(
                 alignment: Alignment.bottomRight,
                 children: [
                   ClipOval(
                     child: SizedBox(
-                height: picSize,
-                width: picSize,
+                height: widget.picSize,
+                width: widget.picSize,
                       child: profilePicture==null? Image.asset(
                         BASE_IMG_PATH + PROFILE_IMAGE_ICON,
                         errorBuilder: (ctx, o, st) =>
@@ -86,7 +62,23 @@ class _UploadImageWidgetState extends State<UploadImageWidget> {
                   )
                 ],
               ),
-            );
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            profilePicture!=null? Center(
+              child: GestureDetector(
+                onTap: (){
+                  setState(() {
+                    profilePicture = null;
+                    
+                  });
+                  widget.onImageSelected(profilePicture);
+                },
+                child: const Text('Remove Picture', style: TextStyle(color: Colors.red),),
+              ),
+            ):Container(),
+      ],
+    );
   }
-
 }
