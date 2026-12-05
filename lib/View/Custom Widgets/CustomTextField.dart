@@ -24,6 +24,7 @@ class CustomTextField extends StatelessWidget {
             ),
           ),
           TextField(
+            textCapitalization: TextCapitalization.words,
             focusNode: focusNode,
             controller: controller,
             obscureText: textInputType == TextInputType.visiblePassword,

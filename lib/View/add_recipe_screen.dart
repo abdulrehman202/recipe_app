@@ -85,10 +85,10 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                                   widget.existingRecipe!.chefId,
                                   widget.existingRecipe!.totalRating,
                                   widget.existingRecipe!.usersWhoRated,
-                                  widget.existingRecipe!.imgUrl,
+                                  recipeImage == null?widget.existingRecipe!.imgUrl:'',
                                 );
                                 bool success =
-                                    await recipe.updateRecipe(recipeObj);
+                                    await recipe.updateRecipe(recipeObj, recipeImage);
 
                                 if (success) {
                                   Navigator.pop(context, recipeObj);
@@ -197,6 +197,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxHeight: 150),
                 child: TextFormField(
+                  textCapitalization: TextCapitalization.sentences,
                   focusNode: procedureFocusNode,
                   controller: procedureCtrlr,
                   scrollPadding: EdgeInsets.zero,
@@ -237,6 +238,8 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               slivers: <Widget>[
                 SliverToBoxAdapter(
                   child: UploadImageWidget(
+                    existingImageUrl: widget.existingRecipe?.imgUrl,
+                    
                       picSize: 300,
                       onImageSelected: (image) {
                         recipeImage = image;
