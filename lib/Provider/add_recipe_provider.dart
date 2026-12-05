@@ -12,7 +12,6 @@ class AddRecipeProvider extends ChangeNotifier
   
   switchPage(int val){
     selectedPage = val;
-    scrollController.jumpTo(0);
     notifyListeners();
   }
 

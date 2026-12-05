@@ -302,7 +302,8 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
       mainAxisAlignment: MainAxisAlignment.center,
       padding: EdgeInsets.zero,
       value: provider.selectedPage,
-      onChanged: (val) => provider.switchPage(val),
+      onChanged: (val) {provider.switchPage(val);
+      },
       choiceItems: C2Choice.listFrom<int, String>(
         source: ['Ingredients', 'Procedure'],
         value: (i, v) => i,
