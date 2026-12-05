@@ -129,10 +129,10 @@ class _HomeSreenState extends State<HomeSreen> {
                                               'From the chefs you follow',
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headlineMedium!
+                                                  .labelMedium!
                                                   .copyWith(
                                                       color: Colors.black,
-                                                      fontSize: 25),
+                                                      fontSize: 20),
                                             ),
                                             const SizedBox(height: 10,),
                                     recipes(provider.myChefsRecipe, provider.me!.savedRecipes),

@@ -65,4 +65,14 @@ class UserProfileProvider extends ChangeNotifier {
       //
     }
   }
+
+  deleteRecipe(Recipe recipe)async
+  {
+    Either<String, bool> res = await recipeRepository.deleteRecipe(recipe.id);
+    res.fold(ifLeft: (error){}, ifRight: (ok)
+    {
+      listOfRecipes.remove(recipe);
+      notifyListeners();
+    });
+  }
 }

@@ -54,7 +54,7 @@ class _SearchScreenState extends State<SearchScreen> {
       padding: const EdgeInsets.all(8.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [searchRow(), searchResults()],
+        children: [  searchRow(),searchResultList.isNotEmpty?const Text('Search Results',style: TextStyle(fontWeight: FontWeight.bold),):Container(), const SizedBox(height: 10,), searchResults()],
       ),
     );
   }

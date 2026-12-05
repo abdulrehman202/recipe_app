@@ -24,6 +24,15 @@ class RecipeRepository {
     }
   }
 
+  Future<Either<String, bool>> deleteRecipe(String recipeId) async {
+    try {
+      await db.collection(collectionName).doc(recipeId).delete();
+      return const Right(true);
+    } on FirebaseException catch (e) {
+      return Left(e.message ?? 'Error!');
+    }
+  }
+
   
 
   Future<Either<String, String>> rateRecipe(Recipe recipe) async {

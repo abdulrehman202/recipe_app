@@ -213,6 +213,31 @@ class UserProfielScreen extends StatelessWidget {
             shrinkWrap: true,
             itemBuilder: (ctx, i) {
               return GestureDetector(
+                onLongPress: ()async  {
+
+                  bool? answer = await showDialog(context: ctx, builder: (ctx)=> AlertDialog(
+                    title: Text('Delete Recipe ${provider.listOfRecipes[i].name}?', style: const TextStyle(
+                      color: Colors.black
+                    ),),
+
+                    content: Row(
+                      spacing: 5,
+                      children: [
+                        FilledButton(onPressed: ()
+                        {
+                          Navigator.pop(ctx, true);
+                        }, child: const Text('Yes')),
+                        FilledButton(onPressed: (){
+                          
+                          Navigator.pop(ctx, false);
+                        }, child: const Text('No'))
+                      ],
+                    ),
+                  ));
+                  if(answer??false){
+                    await provider.deleteRecipe(provider.listOfRecipes[i]);
+                  }
+                  },
                 onTap: () => Navigator.push(
                     ctx,
                     MaterialPageRoute(

@@ -9,7 +9,7 @@ class IngredientCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(top: 10,),
       height: 75,
-      padding: const EdgeInsets.all(20.0),
+      padding: const EdgeInsets.all(8.0),
       decoration: const BoxDecoration(
         color: RECIPE_CARD_COLOR,
         borderRadius: BorderRadius.all(Radius.circular(10.0))
@@ -19,7 +19,7 @@ class IngredientCard extends StatelessWidget {
         children: [
           SizedBox(
             width: MediaQuery.of(context).size.width*0.7,
-            child: Text(ingredient.name, style: Theme.of(context).textTheme.labelMedium!.copyWith(fontSize: 20), overflow: TextOverflow.ellipsis, )),
+            child: Text(ingredient.name, style: Theme.of(context).textTheme.labelMedium!.copyWith(fontSize: 15), overflow: TextOverflow.ellipsis, )),
            Expanded(child: Align(
             alignment: Alignment.centerRight,
             child:  Text( '${ingredient.weight.toString()} g'))),
