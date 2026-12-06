@@ -30,7 +30,7 @@ class _RecipeCardState extends State<RecipeCard> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    netRating =  getNetRating(widget.recipe.totalRating , widget.recipe.usersWhoRated.length);
+    netRating = getNetRating(widget.recipe.totalRating , widget.recipe.usersWhoRated.length);
     return AnimatedBuilder(
       animation: _animationController,
       child: Container(
@@ -106,7 +106,7 @@ class _RecipeCardState extends State<RecipeCard> with TickerProviderStateMixin {
               Align(
                 alignment: Alignment.topCenter,
                 child: ClipOval(
-                  child: Container(
+                  child: SizedBox(
                     height: 100,
                     width: 100,
                     child: CustomImageWidget(imgUrl: widget.recipe.imgUrl),
@@ -124,7 +124,7 @@ class _RecipeCardState extends State<RecipeCard> with TickerProviderStateMixin {
                   child: Row(
                     children: [
                       const Icon(Icons.star),
-                      Text((netRating).toString().padRight(2,'.0')),
+                      Text(netRating!.toStringAsFixed(2)),
                     ],
                   ),
                 ),

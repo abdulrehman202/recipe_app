@@ -124,7 +124,7 @@ class _SavedecipeCardState extends State<SavedecipeCard> with TickerProviderStat
                         Icons.star,
                         color: Colors.yellow,
                       ),
-                      Text(netRating.toString().padRight(2,'.0')),
+                      Text(netRating.toStringAsFixed(2)),
                     ],
                   ),
                 ),
