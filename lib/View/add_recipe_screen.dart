@@ -1,3 +1,4 @@
+import 'package:recipe_app/View/Custom%20Widgets/RecipeImageUploadWidget.dart';
 import 'package:recipe_app/View/Custom%20Widgets/UploadImageWidget.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
@@ -231,68 +232,77 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
 
   Widget _body(BuildContext context, AddRecipeProvider recipe) {
     return SafeArea(
-      child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 10.0),
-          child: CustomScrollView(
-              controller: recipe.scrollController,
-              slivers: <Widget>[
-                SliverToBoxAdapter(
-                  child: UploadImageWidget(
-                    existingImageUrl: widget.existingRecipe?.imgUrl,
-                    
-                      picSize: 300,
-                      onImageSelected: (image) {
-                        recipeImage = image;
-                      }),
-                ),
-                SliverToBoxAdapter(
-                  child: ListTile(
-                    onTap: () async {
-                      int? catIndex = await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (ctx) =>
-                                      const ChooseCategoryScreen())) ??
-                          -1;
-                      recipe.changeCategory(catIndex);
-                    },
-                    trailing: const Icon(Icons.arrow_forward_ios),
-                    title: Text(
-                      recipe.catIndex == -1
-                          ? 'Choose Category'
-                          : listCategories[recipe.catIndex],
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
+      child: CustomScrollView(
+          controller: recipe.scrollController,
+          slivers: <Widget>[
+            SliverToBoxAdapter(
+              child: RecipeUploadImageWidget(
+                existingImageUrl: widget.existingRecipe?.imgUrl,
+                
+                  onImageSelected: (image) {
+                    recipeImage = image;
+                  }),
+            ),
+            SliverToBoxAdapter(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 10.0),
+                child: ListTile(
+                  onTap: () async {
+                    int? catIndex = await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (ctx) =>
+                                    const ChooseCategoryScreen())) ??
+                        -1;
+                    recipe.changeCategory(catIndex);
+                  },
+                  trailing: const Icon(Icons.arrow_forward_ios),
+                  title: Text(
+                    recipe.catIndex == -1
+                        ? 'Choose Category'
+                        : listCategories[recipe.catIndex],
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
-                SliverToBoxAdapter(
-                  child: CustomTextField(
-                      lbl: '*Recipe Name', controller: textEditingController),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 10.0),
+                child: CustomTextField(
+                    lbl: '*Recipe Name', controller: textEditingController),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 10.0),
+                child: CustomTextField(
+                  lbl: 'Time required (in minutes)',
+                  controller: timeController,
+                  textInputType: TextInputType.number,
                 ),
-                SliverToBoxAdapter(
-                  child: CustomTextField(
-                    lbl: 'Time required (in minutes)',
-                    controller: timeController,
-                    textInputType: TextInputType.number,
-                  ),
-                ),
-                SliverAppBar(
-                  backgroundColor: Colors.white,
-                  leading: Container(),
-                  pinned: true,
-                  title: _tabsRow(context, recipe),
-                ),
-                SliverAppBar.large(
-                  collapsedHeight: 150,
-                  backgroundColor: Colors.white,
-                  leading: Container(),
-                  pinned: true,
-                  flexibleSpace: recipe.selectedPage == 0
-                      ? ingredientsField(recipe)
-                      : procedureField(recipe),
-                ),
-                _tabsList(recipe),
-              ])),
+              ),
+            ),
+            SliverAppBar(
+              backgroundColor: Colors.white,
+              leading: Container(),
+              pinned: true,
+              title: _tabsRow(context, recipe),
+            ),
+            SliverAppBar.large(
+              collapsedHeight: 150,
+              backgroundColor: Colors.white,
+              leading: Container(),
+              pinned: true,
+              flexibleSpace: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 10.0),
+                
+                child: recipe.selectedPage == 0
+                  ? ingredientsField(recipe)
+                  : procedureField(recipe),) 
+            ),
+            _tabsList(recipe),
+          ]),
     );
   }
 
@@ -327,11 +337,14 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
   Widget _tabsList(AddRecipeProvider provider) {
     return SliverList.builder(
       itemBuilder: (BuildContext context, int index) {
-        return provider.selectedPage == 0
+        return Container(
+          margin: const EdgeInsets.symmetric(horizontal: 10.0),
+          child: provider.selectedPage == 0
             ? IngredientCard(ingredient: provider.ingredientsList[index])
             : ProcedureCard(
                 procedure: provider.procedureList[index],
-              );
+              )
+        ) ;
       },
       itemCount: provider.selectedPage == 0
           ? provider.ingredientsList.length
