@@ -39,7 +39,10 @@ class _RecipeUploadImageWidgetState extends State<RecipeUploadImageWidget> {
             child: widget.existingImageUrl != null
                 ? CustomImageWidget(
                     imgUrl: widget.existingImageUrl!, cBoxFit: BoxFit.fill)
-                : Image.file(profilePicture!,
+                : profilePicture==null? Image.asset(
+                      BASE_IMG_PATH + MICKEY_MOUSE_DP,
+                      fit: BoxFit.fill,
+                    ): Image.file(profilePicture!,
                     errorBuilder: (ctx, o, st) => Image.asset(
                           BASE_IMG_PATH + MICKEY_MOUSE_DP,
                           fit: BoxFit.fill,
