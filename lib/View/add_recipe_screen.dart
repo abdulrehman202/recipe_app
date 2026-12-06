@@ -254,7 +254,9 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                                 builder: (ctx) =>
                                     const ChooseCategoryScreen())) ??
                         -1;
-                    recipe.changeCategory(catIndex);
+                        if (catIndex != -1) {
+                      recipe.changeCategory(catIndex);
+                    }
                   },
                   trailing: const Icon(Icons.arrow_forward_ios),
                   title: Text(
