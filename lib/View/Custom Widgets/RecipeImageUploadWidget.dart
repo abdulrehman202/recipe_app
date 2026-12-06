@@ -46,7 +46,7 @@ class _RecipeUploadImageWidgetState extends State<RecipeUploadImageWidget> {
                     errorBuilder: (ctx, o, st) => Image.asset(
                           BASE_IMG_PATH + MICKEY_MOUSE_DP,
                           fit: BoxFit.fill,
-                        )),
+                        ),fit: BoxFit.fill),
           ),
         ),
         GestureDetector( 
