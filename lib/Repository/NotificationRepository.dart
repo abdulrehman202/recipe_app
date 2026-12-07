@@ -16,7 +16,7 @@ class NotificationrepositoryImp implements NotificationRepository
 
   @override
   followNotification({required String from, required String to, required String name}) async {
-    UserNotification notification = UserNotification(to, from, '$name started following you');
+    UserNotification notification = UserNotification(to, from, '$name started following you',DateTime.now());
 
     await db.collection(_collectionName).add(
       notification.toJson()
@@ -26,7 +26,7 @@ class NotificationrepositoryImp implements NotificationRepository
   @override
   saveRecipeNotification({required String from, required String fromName, required Recipe recipe})async {
     UserNotification notification = UserNotification(recipe.chefId, from, '$fromName saved your recipe ${recipe.name
-    }');
+    }',DateTime.now());
 
     await db.collection(_collectionName).add(
       notification.toJson()

@@ -8,13 +8,13 @@ class UserNotification{
   String to;
   String from;
   String content;
-  DateTime? time = DateTime.now();
+  DateTime time;
 
   UserNotification(
     this.to,
     this.from,
     this.content,
-    {this.time}
+    this.time
   );
   
   factory UserNotification.fromJson(Map<String, dynamic> json) => _$UserNotificationFromJson(json);

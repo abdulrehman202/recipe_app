@@ -11,8 +11,7 @@ UserNotification _$UserNotificationFromJson(Map<String, dynamic> json) =>
       json['to'] as String,
       json['from'] as String,
       json['content'] as String,
-      time:
-          json['time'] == null ? null : DateTime.parse(json['time'] as String),
+      DateTime.parse(json['time'] as String),
     );
 
 Map<String, dynamic> _$UserNotificationToJson(UserNotification instance) =>
@@ -20,5 +19,5 @@ Map<String, dynamic> _$UserNotificationToJson(UserNotification instance) =>
       'to': instance.to,
       'from': instance.from,
       'content': instance.content,
-      'time': instance.time?.toIso8601String(),
+      'time': instance.time.toIso8601String(),
     };
