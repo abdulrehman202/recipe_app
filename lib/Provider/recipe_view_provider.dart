@@ -1,3 +1,4 @@
+import 'package:recipe_app/Repository/NotificationRepository.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
 class RecipeViewProvider extends ChangeNotifier {
@@ -5,6 +6,8 @@ class RecipeViewProvider extends ChangeNotifier {
   bool success = false;
   UserProfile userProfile = UserProfile();
   RecipeRepository recipeRepository = RecipeRepository();
+  NotificationrepositoryImp
+   notificationRepository = NotificationrepositoryImp();
   String msg = '';
   int selectedPage = 0;
   ScrollController scrollController = ScrollController();
@@ -62,7 +65,9 @@ class RecipeViewProvider extends ChangeNotifier {
       } else {
         chef!.followers.add(myId);
         me!.following.add(chefId);
+        await notificationRepository.followNotification(to: chefId, from: myId,name: me!.name);
       }
+      
       notifyListeners();
       await userProfile.updateFollowersList(chefId, chef!.followers);
       await userProfile.updateFollowingsList(myId, me!.following);

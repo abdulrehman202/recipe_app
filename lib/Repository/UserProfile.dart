@@ -1,3 +1,4 @@
+import 'package:recipe_app/Model/Notification.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
 class UserProfile {
@@ -109,6 +110,28 @@ class UserProfile {
     }
     catch(e) {
       //do nothing
+    }
+  }
+
+  Future<Either<String, List<UserNotification>>> getNotifications() async {
+    try {
+      
+    String myId = await getUserId();
+      List<UserNotification> notificationsList = [];
+      QuerySnapshot<Map<String, dynamic>> res = await db
+          .collection('Notifications')
+          .where('to', isEqualTo: myId)
+          .get();
+
+      for(int i = 0;i<res.docs.length;i++)
+      {
+        UserNotification notification =
+            UserNotification.fromJson(res.docs [i].data());
+        notificationsList.add(notification);
+      }    
+      return Right(notificationsList);
+    } on FirebaseException catch (e) {
+      return Left(e.message ?? 'Error!');
     }
   }
 }
