@@ -1,4 +1,5 @@
 import 'package:recipe_app/View/all_libs.dart';
+import 'package:recipe_app/View/notification_screen.dart';
 
 class MainScreen extends StatefulWidget {
   String uid;
@@ -19,7 +20,7 @@ class _MainScreenState extends State<MainScreen> {
     _screens = [
       HomeSreen(uid: widget.uid,),
       SavedRecipeScreen(uid: widget.uid,),
-      Container(),
+      NotificationScreen(uid: widget.uid,),
       UserProfielScreen(uid: widget.uid),
     ];
   }
