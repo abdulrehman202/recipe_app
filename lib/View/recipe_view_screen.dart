@@ -289,7 +289,7 @@ class RecipeViewScreen extends StatelessWidget {
   }
 
   Future<void> _save(RecipeViewProvider provider) async {
-    provider.addToSavedRecipeList(recipe.id);
+    provider.addToSavedRecipeList(recipe);
     await provider.updateSavedrecipes();
     isSAved = true;
   }

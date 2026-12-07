@@ -76,8 +76,9 @@ class RecipeViewProvider extends ChangeNotifier {
     }
   }
 
-  addToSavedRecipeList(String id) {
-    mySavedRecipes.add(id);
+  addToSavedRecipeList(Recipe recipe) {
+    mySavedRecipes.add(recipe.id);
+    notificationRepository.saveRecipeNotification(from: me!.id, fromName: me!.name, recipe: recipe,);
     notifyListeners();
   }
 

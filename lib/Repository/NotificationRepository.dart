@@ -5,6 +5,8 @@ import 'package:recipe_app/Model/Recipe.dart';
 abstract class NotificationRepository
 {
   followNotification({required String from,required String to,required String name}); //send notification to chef
+  saveRecipeNotification({required String from, required String fromName, required Recipe recipe}); //send notification to chef
+
 }
 
 class NotificationrepositoryImp implements NotificationRepository 
@@ -15,6 +17,16 @@ class NotificationrepositoryImp implements NotificationRepository
   @override
   followNotification({required String from, required String to, required String name}) async {
     UserNotification notification = UserNotification(to, from, '$name started following you');
+
+    await db.collection(_collectionName).add(
+      notification.toJson()
+    );
+  }
+
+  @override
+  saveRecipeNotification({required String from, required String fromName, required Recipe recipe})async {
+    UserNotification notification = UserNotification(recipe.chefId, from, '$fromName saved your recipe ${recipe.name
+    }');
 
     await db.collection(_collectionName).add(
       notification.toJson()
