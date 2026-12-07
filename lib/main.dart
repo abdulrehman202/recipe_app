@@ -1,12 +1,15 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:recipe_app/Service/Notifications/notification_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'firebase_options.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
+
   await dotenv.load();
 
   await Supabase.initialize(

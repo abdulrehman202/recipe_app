@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:recipe_app/Service/Notifications/notification_service.dart';
 import 'package:recipe_app/View/all_libs.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -28,6 +29,8 @@ class UserAuth {
         AuthResponse ress = await Supabase.instance.client.auth
             .signInWithPassword(email: email, password: password);
       } catch (e) {}
+      NotificationService notificationService = NotificationService();
+      await notificationService.registerDevice(loginData.user!.uid);
 
       return Right(loginData.user!.uid);
     } on FirebaseAuthException catch (e) {
