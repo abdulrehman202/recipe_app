@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:recipe_app/Model/Notification.dart';
+import 'package:recipe_app/View/Custom%20Widgets/NotificationDateWidget.dart';
 import 'package:recipe_app/View/Custom%20Widgets/NotificationWidget.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
@@ -42,6 +43,7 @@ class _NotificationScreenState extends State<NotificationScreen>
                     stream: FirebaseFirestore.instance
                         .collection('Notifications')
                         .where('to', isEqualTo: widget.uid)
+                        .orderBy('time', descending: true)
                         .snapshots(),
                     builder: ((context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
@@ -53,14 +55,27 @@ class _NotificationScreenState extends State<NotificationScreen>
                       }
                       try {
                         final docs = snapshot.data!.docs;
-
+                        List<UserNotification> notifications = docs
+                            .map((doc) =>
+                                UserNotification.fromJson(doc.data()))
+                            .toList();
+                            DateTime currentlyShowingFor = notifications.isNotEmpty?notifications.first.time??DateTime.now():DateTime.now();
+                            
                         return ListView.builder(
                             shrinkWrap: true,
-                            itemCount: docs.length,
+                            itemCount: notifications.length,
                             itemBuilder: (context, index) {
-                              UserNotification notification =
-                                  UserNotification.fromJson(docs[index].data());
-                              return Notificationwidget(notification: notification);
+                              if(notifications[index].time!.isBefore(currentlyShowingFor))
+                              {
+                                currentlyShowingFor = notifications[index].time!;
+                              }
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  index == 0 ||notifications[index-1].time!.difference(currentlyShowingFor) >= const Duration(days: 1)? NotificationDateWidget(date: currentlyShowingFor):Container(),
+                                  Notificationwidget(notification: notifications[index]),
+                                ],
+                              );
                             });
                       } catch (e) {
                         return Container();
