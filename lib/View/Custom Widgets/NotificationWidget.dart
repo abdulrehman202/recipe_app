@@ -38,7 +38,7 @@ class Notificationwidget extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text((notification.time??DateTime.now()).get12hrsTime(), style: const TextStyle(fontSize: 15),  ),
+                Text((notification.time).get12hrsTime(), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w200),  ),
               ],
             )
           ],

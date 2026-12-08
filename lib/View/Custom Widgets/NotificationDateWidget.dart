@@ -18,7 +18,7 @@ class NotificationDateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10),
-      child: Text(_getDate(date)),
+      child: Text(_getDate(date), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),),
     );
   }
 }

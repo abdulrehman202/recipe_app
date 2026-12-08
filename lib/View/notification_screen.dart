@@ -34,6 +34,10 @@ class _NotificationScreenState extends State<NotificationScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        leading:Container(),
+        title: const Center(child: Text('Notifications')),
+      ),
       body: Container(
         margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         child: Column(
@@ -55,24 +59,28 @@ class _NotificationScreenState extends State<NotificationScreen>
                       }
                       try {
                         final docs = snapshot.data!.docs;
+                        if(docs.isEmpty)
+                        {
+                          return const Center(child: Text('No Notifications'));
+                        }
                         List<UserNotification> notifications = docs
                             .map((doc) =>
                                 UserNotification.fromJson(doc.data()))
                             .toList();
-                            DateTime currentlyShowingFor = notifications.isNotEmpty?notifications.first.time??DateTime.now():DateTime.now();
+                            DateTime currentlyShowingFor = notifications.isNotEmpty?notifications.first.time:DateTime.now();
                             
                         return ListView.builder(
                             shrinkWrap: true,
                             itemCount: notifications.length,
                             itemBuilder: (context, index) {
-                              if(notifications[index].time!.isBefore(currentlyShowingFor))
+                              if(notifications[index].time.isBefore(currentlyShowingFor))
                               {
-                                currentlyShowingFor = notifications[index].time!;
+                                currentlyShowingFor = notifications[index].time;
                               }
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  index == 0 ||notifications[index-1].time!.difference(currentlyShowingFor) >= const Duration(days: 1)? NotificationDateWidget(date: currentlyShowingFor):Container(),
+                                  index == 0 ||notifications[index-1].time.difference(currentlyShowingFor) >= const Duration(days: 1)? NotificationDateWidget(date: currentlyShowingFor):Container(),
                                   Notificationwidget(notification: notifications[index]),
                                 ],
                               );
