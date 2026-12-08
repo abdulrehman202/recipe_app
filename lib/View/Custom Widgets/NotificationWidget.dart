@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:recipe_app/Constants/utility.dart';
 import 'package:recipe_app/Model/Notification.dart';
+import 'package:recipe_app/Model/User.dart';
+import 'package:recipe_app/Repository/UserProfile.dart';
 import 'package:recipe_app/View/Custom%20Widgets/CustomImageWidget.dart';
+import 'package:recipe_app/View/all_libs.dart';
 
 class Notificationwidget extends StatelessWidget {
 
   UserNotification notification;
 
   Notificationwidget({super.key, required this.notification});
+  
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +30,24 @@ class Notificationwidget extends StatelessWidget {
                    ClipOval(
                   child: Container(
                     margin: const EdgeInsets.only(right: 10.0),
-                    width: 60,
-                    height: 60,
-                    child: CustomImageWidget(imgUrl: '', cBoxFit: BoxFit.fill,)
+                    width: 50,
+                    height: 50,
+                    child: FutureBuilder(
+                      future: getSendersProfileImageURL(notification.from),
+                      builder: (context, snapshot) {
+                        if(snapshot.connectionState == ConnectionState.waiting)
+                        {
+                          return const CircularProgressIndicator();
+                        }
+
+                        if(snapshot.hasError)
+                        {
+                          return Container();
+                        }
+
+                        return CustomImageWidget(imgUrl: snapshot.data!, cBoxFit: BoxFit.fill,);
+                      }
+                    )
                   ),
                 ),
                   Flexible(child: Text(maxLines: 3, notification.content, overflow: TextOverflow.clip,)),
@@ -45,5 +64,13 @@ class Notificationwidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<String> getSendersProfileImageURL(String id) async 
+  {
+    UserProfile userProfileRepository = UserProfile();
+    Either<String, User> res = await userProfileRepository.fetchUser(id);
+    String url =  res.fold(ifLeft: (val)=>val, ifRight: (user)=>user.profilePicURL);
+    return url;
   }
 }
