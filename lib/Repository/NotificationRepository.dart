@@ -8,6 +8,7 @@ abstract class NotificationRepository
   followNotification({required String from,required String to,required String name}); //send notification to chef
   saveRecipeNotification({required String from, required String fromName, required Recipe recipe}); //send notification to chef
   commentOnRecipeNotification({required Review review, required String recipeName, required String chefId, required String commenter});
+  rateRecipeNotification({required String raterId,required String chefId, required String recipeName, required double rating, required String raterName });
 }
 
 class NotificationrepositoryImp implements NotificationRepository 
@@ -37,6 +38,15 @@ class NotificationrepositoryImp implements NotificationRepository
   @override
   commentOnRecipeNotification({required Review review, required String recipeName, required String chefId, required String commenter})async {
     UserNotification notification = UserNotification(chefId, commenter, '${review.reviewedByName} commented ${review.comment} on your recipe $recipeName',DateTime.now());
+
+    await db.collection(_collectionName).add(
+      notification.toJson()
+    );
+  }
+
+  @override
+  rateRecipeNotification({required String raterId, required String chefId, required String recipeName, required double rating, required String raterName})async {
+    UserNotification notification = UserNotification(chefId, raterId, 'Your recipe $recipeName got ${rating.round()} stars from $raterName',DateTime.now());
 
     await db.collection(_collectionName).add(
       notification.toJson()

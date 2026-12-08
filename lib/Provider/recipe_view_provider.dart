@@ -54,6 +54,7 @@ class RecipeViewProvider extends ChangeNotifier {
   rateRecipe(Recipe recipe) async {
       toggleLoader();
       await recipeRepository.rateRecipe(recipe);
+      await notificationRepository.rateRecipeNotification(chefId: recipe.chefId, raterId: me!.id, recipeName: recipe.name, raterName: me!.name, rating: rating, );
       toggleLoader();
   }
 
