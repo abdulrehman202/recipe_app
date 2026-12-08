@@ -96,7 +96,7 @@ class _NotificationScreenState extends State<NotificationScreen>
                                 key: ValueKey(existingNotifications[index].time.toString()),
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  index == 0 || (existingNotifications[index-1].time.isBefore(existingNotifications[index].time)&& existingNotifications[index-1].time.difference(existingNotifications[index].time) >= const Duration(days: 1))? NotificationDateWidget(date: existingNotifications[index].time):Container(),
+                                  index == 0 || (existingNotifications[index-1].time.isAfter(existingNotifications[index].time)&& existingNotifications[index-1].time.difference(existingNotifications[index].time) >= const Duration(days: 1))? NotificationDateWidget(date: existingNotifications[index].time):Container(),
                                   Notificationwidget( notification: existingNotifications[index]),
                                 ],
                               );
