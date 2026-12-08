@@ -1,8 +1,10 @@
 import 'package:recipe_app/View/all_libs.dart';
 
 class ReviewScreen extends StatefulWidget {
-  String recipeId;
-  ReviewScreen({super.key, required this.recipeId,});
+    String recipeId;
+   String recipeName;
+   String chefId;
+  ReviewScreen({super.key, required this.recipeId, required this.recipeName, required this.chefId});
 
   @override
   State<ReviewScreen> createState() => _ReviewScreenState();
@@ -159,7 +161,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   else{
                     List<String> myName = await provider.getMyNameAndImg();
                     Review review = Review('0', widget.recipeId, myName[0], DateTime.now(), _commentController.text , [], [],myName[1]);
-                    await provider.addReview(review);
+                    await provider.addReview(review, widget.recipeName, widget.chefId);
                     if(provider.success)
                     {
                       _commentController.clear();

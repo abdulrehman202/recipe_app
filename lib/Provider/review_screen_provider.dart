@@ -1,9 +1,11 @@
+import 'package:recipe_app/Repository/NotificationRepository.dart';
 import 'package:recipe_app/View/all_libs.dart';
 
 class ReviewProvider extends ChangeNotifier {
   List<Review> reviewsList = [];
   bool loading = false;
   ReviewRepository reviewRepository = ReviewRepository();
+  NotificationrepositoryImp notificationrepositoryImp = NotificationrepositoryImp();
   bool success = false;
   UserProfile userProfile = UserProfile();
   String myUid = '';
@@ -19,13 +21,14 @@ class ReviewProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<Either<bool, bool>> addReview(Review review) async {
+  Future<Either<bool, bool>> addReview(Review review, String recipeName, String chefId) async {
     toggleLoader();
     Either<bool, bool> res = await reviewRepository.addReview(review);
     res.fold(ifLeft: (no) {
       success = false;
-    }, ifRight: (ok) {
+    }, ifRight: (ok) async {
       addReviewToList(review);
+      await notificationrepositoryImp.commentOnRecipeNotification(review: review, recipeName:recipeName, chefId: chefId , commenter: myUid);
       reviewsList.sort((a, b) => b.time.compareTo(a.time));
       success = true;
     });

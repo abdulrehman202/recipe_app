@@ -279,6 +279,8 @@ class RecipeViewScreen extends StatelessWidget {
         MaterialPageRoute(
             builder: (ctx) => ReviewScreen(
                   recipeId: recipe.id,
+                  recipeName:  recipe.name,
+                  chefId: recipe.chefId,
                 )));
   }
 
