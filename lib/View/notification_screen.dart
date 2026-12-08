@@ -88,20 +88,30 @@ class _NotificationScreenState extends State<NotificationScreen>
 
                         }
                           lastNotificationDate = existingNotifications.first.time;
-                        return ListView.builder(
-
-                            shrinkWrap: true,
-                            itemCount: existingNotifications.length,
-                            itemBuilder: (context, index) {
-                              
+                        return ListView.custom(
+                          childrenDelegate: SliverChildBuilderDelegate(
+                            (context, index)
+                            {
                               return Column(
+                                key: ValueKey(existingNotifications[index].time.toString()),
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   index == 0 || (existingNotifications[index-1].time.isBefore(existingNotifications[index].time)&& existingNotifications[index-1].time.difference(existingNotifications[index].time) >= const Duration(days: 1))? NotificationDateWidget(date: existingNotifications[index].time):Container(),
-                                  Notificationwidget(key: ValueKey(existingNotifications[index]), notification: existingNotifications[index]),
+                                  Notificationwidget( notification: existingNotifications[index]),
                                 ],
                               );
-                            });
+                              // return   Notificationwidget(key: ValueKey(existingNotifications[index].time.toString()), notification: existingNotifications[index]);
+                            },
+                            childCount: existingNotifications.length,
+                            findChildIndexCallback: (Key key) {
+                              final valueKey = key as ValueKey<String>;
+                              final index = existingNotifications.indexWhere((item) => item.time.toString() == valueKey.value);
+                              return index == -1 ? null : index;
+                            },
+                          ),
+                            shrinkWrap: true,);
+
+
 
                       } catch (e) {
                         return Container();

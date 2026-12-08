@@ -73,4 +73,14 @@ class Notificationwidget extends StatelessWidget {
     String url =  res.fold(ifLeft: (val)=>val, ifRight: (user)=>user.profilePicURL);
     return url;
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Notificationwidget &&
+          runtimeType == other.runtimeType &&
+          notification.time == other.notification.time; // Compare unique ID/time
+
+  @override
+  int get hashCode => notification.time.hashCode;
 }
