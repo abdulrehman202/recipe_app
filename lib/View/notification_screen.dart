@@ -16,6 +16,8 @@ class NotificationScreen extends StatefulWidget {
 class _NotificationScreenState extends State<NotificationScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+  List<UserNotification> existingNotifications = [];
+  late DateTime lastNotificationDate;
 
   @override
   void initState() {
@@ -67,24 +69,40 @@ class _NotificationScreenState extends State<NotificationScreen>
                             .map((doc) =>
                                 UserNotification.fromJson(doc.data()))
                             .toList();
-                            DateTime currentlyShowingFor = notifications.isNotEmpty?notifications.first.time:DateTime.now();
                             
+                            if(existingNotifications.isEmpty)
+                            {
+                              existingNotifications.addAll(notifications);
+                            }
+                            else{
+                          List<UserNotification> newNotifications =
+                              notifications
+                                      .where((n) =>
+                                          n.time.isAfter(lastNotificationDate))
+                                      .toList();
+
+                          existingNotifications = [
+                                  ...newNotifications,
+                                  ...existingNotifications,
+                                ];
+
+                        }
+                          lastNotificationDate = existingNotifications.first.time;
                         return ListView.builder(
+
                             shrinkWrap: true,
-                            itemCount: notifications.length,
+                            itemCount: existingNotifications.length,
                             itemBuilder: (context, index) {
-                              if(notifications[index].time.isBefore(currentlyShowingFor))
-                              {
-                                currentlyShowingFor = notifications[index].time;
-                              }
+                              
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  index == 0 ||notifications[index-1].time.difference(currentlyShowingFor) >= const Duration(days: 1)? NotificationDateWidget(date: currentlyShowingFor):Container(),
-                                  Notificationwidget(notification: notifications[index]),
+                                  index == 0 || (existingNotifications[index-1].time.isBefore(existingNotifications[index].time)&& existingNotifications[index-1].time.difference(existingNotifications[index].time) >= const Duration(days: 1))? NotificationDateWidget(date: existingNotifications[index].time):Container(),
+                                  Notificationwidget(key: ValueKey(existingNotifications[index]), notification: existingNotifications[index]),
                                 ],
                               );
                             });
+
                       } catch (e) {
                         return Container();
                       }
