@@ -242,6 +242,7 @@ class _HomeSreenState extends State<HomeSreen> {
         : SizedBox(
             height: 300,
             child: ListView.builder(
+              scrollCacheExtent: const ScrollCacheExtent.viewport(2.0),
               padding: EdgeInsets.zero,
                 shrinkWrap: true,
                 itemCount: recipes.length,
@@ -270,6 +271,7 @@ class _HomeSreenState extends State<HomeSreen> {
     return SizedBox(
       height: 200,
       child: ListView.builder(
+        scrollCacheExtent: const ScrollCacheExtent.viewport(2.0),
           padding: EdgeInsets.zero,
           itemCount: recipes.length,
           scrollDirection: Axis.horizontal,

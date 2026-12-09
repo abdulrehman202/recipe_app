@@ -207,7 +207,7 @@ class UserProfielScreen extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        ListView.builder(
+        ListView.builder(scrollCacheExtent: const ScrollCacheExtent.viewport(2.0),
             physics: const ScrollPhysics(),
             itemCount: provider.listOfRecipes.length,
             shrinkWrap: true,

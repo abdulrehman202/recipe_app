@@ -40,7 +40,7 @@ class _SavedRecipeScreenState extends State<SavedRecipeScreen> {
       height: double.infinity,
       child: ListView(
         children: [
-          ListView.builder(
+          ListView.builder(scrollCacheExtent: const ScrollCacheExtent.viewport(2.0),
               physics: const ScrollPhysics(),
               itemCount: provider.listOfRecipes.length,
               shrinkWrap: true,
