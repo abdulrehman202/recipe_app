@@ -31,7 +31,18 @@ class _MainScreenState extends State<MainScreen> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: _floatingActionButton(),
       bottomNavigationBar: _bottomNavBar(),
-      body: _screens[index],
+      body: PopScope(
+        canPop:false,
+        onPopInvokedWithResult: (x,y)
+        {
+          if(index>0)
+          {
+            setState(() {
+              index = 0;
+            });
+          }
+        },
+        child: _screens[index]),
     );
   }
 
