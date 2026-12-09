@@ -69,7 +69,7 @@ class LoginScreen extends StatelessWidget {
                   
                   Either<String, String> res = await provider.resetPassword(_emailController.text);
                   
-                  res.fold(ifLeft: (msg)=>mySnackBar(context, msg),ifRight: (uid)
+                  res.fold(ifLeft: (msg)=>mySnackBar(context, 'Please make sure you have typed correct Email'),ifRight: (uid)
                    {
                      passwordResetDialogBox(context, 'We have sent a link to your email. Click on the link to reset your password');
                     
