@@ -131,68 +131,92 @@ class _HomeSreenState extends State<HomeSreen> {
           searchRow(provider.listOfRecipes, provider.allChefsDetails),
           categories(provider),
           const Divider(),
-          const SizedBox(height: 10,),
           provider.listOfRecipes.isEmpty
               ? const Expanded(child: Column( mainAxisAlignment: MainAxisAlignment.center, children: [NoRecipeWidget()]))
               : Expanded(
-                  child: ListView(
-                    children: [
-                      recipes(provider.viewedRecipes,
-                          provider.me!.savedRecipes),
-                          provider.myChefsRecipe.isEmpty
-                          ? Container()
-                          : Column(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        provider.viewedRecipes.isEmpty?Container():
+                         Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.only(top: 10,right: 10,left: 10),
+                                margin: const EdgeInsets.only(bottom: 15),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(20),
+                                  color: Colors.greenAccent.withValues(alpha: 0.1)
+                                ),
+                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: double.infinity,
-                                  padding: const EdgeInsets.only(top: 10,right: 10,left: 10),
-                                    margin: const EdgeInsets.only(bottom: 10),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(20),
-                                      color: Colors.blueAccent.withValues(alpha: 0.3)
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      spacing: 10,
-                                      children: [
-                                        Text(
-                                          'From the chefs you follow',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .labelMedium!
-                                              .copyWith(
-                                                  color: Colors.black,
-                                                  fontSize: 20),
-                                        ),
-                                        const SizedBox(height: 10,),
-                                recipes(provider.myChefsRecipe, provider.me!.savedRecipes),
-                                      ],
-                                    )),
-                              ],
-                            ),
-                      provider.newRecipes.isEmpty
-                          ? Container()
-                          : Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                    margin: const EdgeInsets.only(bottom: 10),
-                                    child: Text(
-                                      'New Recipes',
+                                  spacing: 10,
+                             children: [
+                               Text(
+                                      'Viewed Recipes',
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headlineMedium!
+                                          .labelMedium!
                                           .copyWith(
                                               color: Colors.black,
-                                              fontSize: 25),
-                                    )),
-                                recentRecipes(provider.newRecipes, provider),
-                              ],
-                            ),
-    
+                                              fontSize: 20),
+                                    ),
+                                    const SizedBox(height: 10,),
+                               recipes(provider.viewedRecipes,
+                                  provider.me!.savedRecipes),
+                             ],
+                           ),
+                         ),
                             
-                    ],
+                            provider.myChefsRecipe.isEmpty
+                            ? Container()
+                            : Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.only(top: 10,right: 10,left: 10),
+                                margin: const EdgeInsets.only(bottom: 10),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(20),
+                                  color: Colors.blueAccent.withValues(alpha: 0.1)
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  spacing: 10,
+                                  children: [
+                                    Text(
+                                      'From the chefs you follow',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium!
+                                          .copyWith(
+                                              color: Colors.black,
+                                              fontSize: 20),
+                                    ),
+                                    const SizedBox(height: 10,),
+                            recipes(provider.myChefsRecipe, provider.me!.savedRecipes),
+                                  ],
+                                )),
+                        provider.newRecipes.isEmpty
+                            ? Container()
+                            : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                      margin: const EdgeInsets.only(bottom: 10),
+                                      child: Text(
+                                        'New Recipes',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium!
+                                            .copyWith(
+                                                color: Colors.black,
+                                                fontSize: 25),
+                                      )),
+                                  recentRecipes(provider.newRecipes, provider),
+                                ],
+                              ),
+                        
+                              
+                      ],
+                    ),
                   ),
                 ),
         ],
