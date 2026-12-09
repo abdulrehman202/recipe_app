@@ -52,7 +52,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
           timeController.text = widget.existingRecipe!.duration.toString();
           recipe.ingredientsList = widget.existingRecipe!.ingredients;
           recipe.procedureList = widget.existingRecipe!.procedure;
-          recipe.catIndex = widget.existingRecipe!.categoryId!;
+          recipe.catIndex = widget.existingRecipe!.categoryId??0;
           fillFields = false;
         }
         return IgnorePointer(
