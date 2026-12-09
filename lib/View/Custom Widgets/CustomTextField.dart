@@ -6,8 +6,9 @@ class CustomTextField extends StatelessWidget {
   TextEditingController? controller;
   bool hideLsbel;
   FocusNode? focusNode;
+  GlobalKey? formKey;
   
-  CustomTextField({super.key, required this.lbl, this.textInputType = TextInputType.name, this.controller, this.hideLsbel = false,this.focusNode});
+  CustomTextField({super.key, required this.lbl, this.textInputType = TextInputType.name, this.controller, this.hideLsbel = false,this.focusNode, this.formKey});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +24,14 @@ class CustomTextField extends StatelessWidget {
               style: Theme.of(context).textTheme.labelMedium,
             ),
           ),
-          TextField(
+          TextFormField(
+            
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                    return 'Field cannot be null';
+                  }
+                  return null; // Input is valid
+                },
             textCapitalization: TextCapitalization.words,
             focusNode: focusNode,
             controller: controller,

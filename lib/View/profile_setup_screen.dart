@@ -12,6 +12,7 @@ class ProfileSetupScreen extends StatelessWidget {
   AsyncMemoizer _memoizer = AsyncMemoizer();
   String? city;
   String? country;
+    final GlobalKey<FormState>? _formKey = GlobalKey<FormState>();
   ProfileSetupScreen({super.key, required this.uid});
 
   @override
@@ -84,53 +85,61 @@ class ProfileSetupScreen extends StatelessWidget {
   ) {
     return IgnorePointer(
       ignoring: provider.loading,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-        child: ListView(
-          // mainAxisAlignment: MainAxisAlignment.center, 
-          children: [
-            UploadImageWidget(onImageSelected: (onImageSelected)
-            {
-              provider.profilePicture = onImageSelected;
-            }),
-            myLocation(),
-            CustomTextField(
-              lbl: 'Full Name',
-              controller: _nameController,
-            ),
-            CustomTextField(
-              lbl: 'Add bio',
-              controller: _bioController,
-            ),
-            CustomTextField(
-              lbl: 'City',
-              controller: _cityController,
-            ),
-            CustomTextField(
-              lbl: 'Country',
-              controller: _countryController,
-            ),
-            FilledButton(
-                onPressed: () async {
-                  User u = User(uid, _nameController.text, _bioController.text, '', _cityController.text, _countryController.text, [], [], [], []);
-                  await provider.setUpUser(u);
+      child: Form(
+        key: _formKey,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          child: ListView(
+            // mainAxisAlignment: MainAxisAlignment.center, 
+            children: [
+              UploadImageWidget(onImageSelected: (onImageSelected)
+              {
+                provider.profilePicture = onImageSelected;
+              }),
+              myLocation(),
+              CustomTextField(
+                lbl: 'Full Name',
+                controller: _nameController,
+              ),
+              CustomTextField(
+                lbl: 'Add bio',
+                controller: _bioController,
+              ),
+              CustomTextField(
+                lbl: 'City',
+                controller: _cityController,
+              ),
+              CustomTextField(
+                lbl: 'Country',
+                controller: _countryController,
+              ),
+              FilledButton(
+                  onPressed: () async {
 
-                  if (!provider.success && ctx.mounted) {
-                    mySnackBar(
-                        ctx, provider.msg);
-                  } else {
-                    await setUserId(uid);
-                    Navigator.pushReplacement(
-                        ctx,
-                        MaterialPageRoute(
-                            builder: (ctx) => MainScreen(uid: uid)));
-                  }
-                },
-                child: provider.loading
-                    ? CustomProgressIndicator()
-                    : const Text('Set Profile')),
-                   
-          ],
+                    if(_formKey!.currentState!.validate())
+                    {
+                      User u = User(uid, _nameController.text, _bioController.text, '', _cityController.text, _countryController.text, [], [], [], []);
+                    await provider.setUpUser(u);
+        
+                    if (!provider.success && ctx.mounted) {
+                      mySnackBar(
+                          ctx, provider.msg);
+                    } else {
+                      await setUserId(uid);
+                      Navigator.pushReplacement(
+                          ctx,
+                          MaterialPageRoute(
+                              builder: (ctx) => MainScreen(uid: uid)));
+                    }
+                    }
+                    
+                  },
+                  child: provider.loading
+                      ? CustomProgressIndicator()
+                      : const Text('Set Profile')),
+                     
+            ],
+          ),
         ),
       ),
     );

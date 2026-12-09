@@ -28,13 +28,7 @@ class SignUpProvider extends ChangeNotifier {
     {
       if(passwordConfirmed(password, confirmPassword))
       {
-        if(termsAndConditionAccepted)
-        {
-          return true;
-        }
-        else {
-          msg = 'Please accept terms & condition';
-        }
+        return true;
       }
       else {
         msg = 'Passwords do not match';

@@ -89,7 +89,8 @@ class _HomeSreenState extends State<HomeSreen> {
                       color: Colors.black
                     ),),
 
-                    content: Row(
+                    content: Column(
+                      mainAxisSize: MainAxisSize.min,
                       spacing: 5,
                       children: [
                         FilledButton(onPressed: ()
