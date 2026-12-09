@@ -89,6 +89,7 @@ class _NotificationScreenState extends State<NotificationScreen>
                         }
                           lastNotificationDate = existingNotifications.first.time;
                         return ListView.custom(
+                          scrollCacheExtent: ScrollCacheExtent.viewport(2),
                           childrenDelegate: SliverChildBuilderDelegate(
                             (context, index)
                             {

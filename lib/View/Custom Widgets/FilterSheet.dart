@@ -40,8 +40,8 @@ class _FilterSheetState extends State<FilterSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [ 
-          Text('Time',style: Theme.of(context).textTheme.headlineSmall!.copyWith(color: Colors.black)),
-          _timeChoices(),
+          // Text('Time',style: Theme.of(context).textTheme.headlineSmall!.copyWith(color: Colors.black)),
+          // _timeChoices(),
           Text('Rating',style: Theme.of(context).textTheme.headlineSmall!.copyWith(color: Colors.black)),
           _ratingChoices(),
           Text('Category',style: Theme.of(context).textTheme.headlineSmall!.copyWith(color: Colors.black)),

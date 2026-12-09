@@ -94,7 +94,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 filterResultObl.selectedRating = result[0];
                 filterResultObl.selectedCategories = result[1];
 
-                List<Recipe> temp = widget.allRecipesList;
+                List<Recipe> temp = searchResultList.isEmpty? widget.allRecipesList:searchResultList;
 
                 if (filterResultObl.selectedRating != null) {
                   temp = temp
@@ -130,6 +130,10 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Widget searchResults() {
     double margin = 5.0;
+    if(searchResultList.isEmpty)
+    {
+      searchResultList = widget.allRecipesList;
+    }
     return Flexible(
       child: GridView.builder(
           shrinkWrap: true,

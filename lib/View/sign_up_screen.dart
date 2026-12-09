@@ -53,7 +53,9 @@ class SignUpScreen extends StatelessWidget {
                 CustomTextField(lbl: 'Email',textInputType: TextInputType.emailAddress,controller: _emailController,),
                 CustomTextField(lbl: 'Password',textInputType: TextInputType.visiblePassword, controller: _passwordController,),
                 CustomTextField(lbl: 'Confirm Password',textInputType: TextInputType.visiblePassword,controller: _confirmPasswordController,),
-                
+                const SizedBox(
+                  height: 10
+                ),
                 SizedBox(
                     width: double.infinity,
                     height: 50,
