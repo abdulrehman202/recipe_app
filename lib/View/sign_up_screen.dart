@@ -90,7 +90,10 @@ class SignUpScreen extends StatelessWidget {
                       TextButton(
                           onPressed: () 
                           {
-                            Navigator.pop(context);
+                             Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (builder) => LoginScreen()));
                           },
                           child: Text(
                             'Sign In',

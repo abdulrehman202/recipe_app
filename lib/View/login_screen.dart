@@ -112,36 +112,36 @@ class LoginScreen extends StatelessWidget {
                   child: provider.loading
                       ? CustomProgressIndicator()
                       : const Text('Sign In'))),
-          Container(
-              alignment: Alignment.center,
-              margin: const EdgeInsets.all(20),
-              child: Text(
-                'Or sign in with',
-                style: Theme.of(context)
-                    .textTheme
-                    .labelSmall!
-                    .copyWith(color:  GREY_LABEL_COLOR),
-              )),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Card(
-                  child: IconButton(
-                      onPressed: () {},
-                      icon: Image.asset(
-                           BASE_IMG_PATH +  FB_ICON))),
-              const SizedBox(
-                width: 30,
-              ),
-              Card(
-                  child: IconButton(
-                      onPressed: () async {
-                        await provider.signInWithGoogle();
-                      },
-                      icon: Image.asset( BASE_IMG_PATH +
-                           GOOGLE_ICON)))
-            ],
-          ),
+          // Container(
+          //     alignment: Alignment.center,
+          //     margin: const EdgeInsets.all(20),
+          //     child: Text(
+          //       'Or sign in with',
+          //       style: Theme.of(context)
+          //           .textTheme
+          //           .labelSmall!
+          //           .copyWith(color:  GREY_LABEL_COLOR),
+          //     )),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.center,
+          //   children: [
+          //     Card(
+          //         child: IconButton(
+          //             onPressed: () {},
+          //             icon: Image.asset(
+          //                  BASE_IMG_PATH +  FB_ICON))),
+          //     const SizedBox(
+          //       width: 30,
+          //     ),
+          //     Card(
+          //         child: IconButton(
+          //             onPressed: () async {
+          //               await provider.signInWithGoogle();
+          //             },
+          //             icon: Image.asset( BASE_IMG_PATH +
+          //                  GOOGLE_ICON)))
+          //   ],
+          // ),
           Container(
             margin: const EdgeInsets.only(top: 10),
             child: Row(
@@ -150,7 +150,7 @@ class LoginScreen extends StatelessWidget {
                 const Text('Don\'t have an account?'),
                 TextButton(
                     onPressed: () {
-                      Navigator.push(
+                      Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
                               builder: (builder) => SignUpScreen()));
